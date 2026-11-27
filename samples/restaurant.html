@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tandoor Tales — Demo by Launch7 Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+body{background:#140d09;color:#f6ead8}
+:root{--o:#ff8a3d;--o2:#e0621a;--cream:#f6ead8;--card:#21160f}
+.serif{font-family:"Playfair Display",serif}
+.top{position:sticky;top:40px;z-index:50;background:rgba(20,13,9,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-size:24px;font-weight:800}.logo b{color:var(--o)}
+.links{display:flex;gap:24px;font-size:15px;color:#cdb9a0}
+.ob{background:var(--o);color:#1a0f08;border:0;padding:11px 18px;border-radius:99px;font-weight:700}
+.ob span{background:#1a0f08;color:var(--o);border-radius:99px;padding:1px 7px;margin-left:6px;font-size:12px}
+@media(max-width:800px){.links{display:none}}
+.hero{min-height:78vh;display:flex;align-items:center;background:radial-gradient(800px 500px at 80% 40%,rgba(255,138,61,.35),transparent 60%),radial-gradient(500px 400px at 10% 90%,rgba(224,98,26,.2),transparent 60%);position:relative;overflow:hidden}
+.hero .plate{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(420px,40vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b2617,#1d120b 70%);box-shadow:0 40px 80px -20px #000,inset 0 0 0 14px #2a1b12;display:grid;place-items:center;font-size:min(170px,16vw);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.05;max-width:620px}
+.hero h1 em{color:var(--o);font-style:italic}
+.hero p{color:#cdb9a0;font-size:18px;max-width:480px;margin:18px 0 30px}
+.btn{padding:14px 24px;border-radius:99px;font-weight:700;border:0;display:inline-block}
+.b1{background:var(--o);color:#1a0f08}.b2{border:1.5px solid #5a4331;color:var(--cream);margin-left:8px}
+@media(max-width:800px){.hero .plate{opacity:.25;right:-20%}}
+section{padding:80px 0}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:8px}
+.sub{color:#cdb9a0;margin-bottom:30px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{background:var(--card);color:#cdb9a0;border:1px solid #3a2a1e;padding:10px 18px;border-radius:99px;font-weight:600}
+.tabs button.on{background:var(--o);color:#1a0f08;border-color:var(--o)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.m{display:flex;gap:16px;background:var(--card);border:1px solid #33241a;border-radius:18px;padding:16px;align-items:center}
+.m .e{width:74px;height:74px;border-radius:14px;background:#2d1e14;display:grid;place-items:center;font-size:38px;flex:none}
+.m h3{font-size:17px}.m p{color:#a8927a;font-size:13px}
+.m .r{margin-left:auto;text-align:right;flex:none}
+.m b{color:var(--o);font-size:17px;display:block;margin-bottom:6px}
+.m button{background:transparent;border:1.5px solid var(--o);color:var(--o);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px}
+.tag{font-size:10px;font-weight:700;background:#3b2414;color:var(--o);padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
+@media(max-width:800px){.menu{grid-template-columns:1fr}}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--card);border:1px solid #33241a;border-radius:26px;padding:40px}
+.res form{display:grid;gap:12px}
+.res .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res input,.res select{width:100%;padding:13px;border-radius:12px;border:1px solid #3a2a1e;background:#160e09;color:var(--cream)}
+.res label{font-size:13px;color:#cdb9a0}
+@media(max-width:800px){.res{grid-template-columns:1fr;padding:24px}}
+.hours{display:grid;gap:10px;margin-top:20px;color:#cdb9a0}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px dashed #3a2a1e;padding-bottom:8px}
+.cartbox{position:fixed;right:20px;bottom:20px;z-index:60;background:#fff;color:#1a0f08;border-radius:18px;padding:16px 18px;width:300px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none}
+.cartbox.show{display:block}
+.cartbox .l{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.cartbox .btn{width:100%;margin-top:10px;background:var(--o2);color:#fff;text-align:center}
+.demo-foot{color:#a8927a;border-color:#33241a}
+</style>
+</head>
+<body>
+<div class="demo-bar">🔧 Live demo by Launch7 Digital <span class="hide-sm">· fictional restaurant, ordering works</span> <a href="../index.html#shop">Get a site like this →</a></div>
+<div class="top"><div class="wrap nav">
+  <a class="logo serif" href="#">Tandoor <b>Tales</b></a>
+  <nav class="links"><a href="#menu">Menu</a><a href="#reserve">Reserve</a><a href="#visit">Visit</a></nav>
+  <button class="ob" id="ob">Order <span id="oc">0</span></button>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1 class="serif">Slow-cooked <em>flavour</em>, straight from the clay oven.</h1>
+  <p>Kebabs, kacchi and fresh naan, made to order. Dine in, take away or get it delivered hot in 40 minutes.</p>
+  <a class="btn b1" href="#menu">Order online</a><a class="btn b2" href="#reserve">Book a table</a>
+</div><div class="plate">🍛</div></header>
+
+<section id="menu"><div class="wrap">
+  <h2 class="serif">Our menu</h2><p class="sub">Tap + to add to your order. Delivery is free over ৳1,000.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu" id="list"></div>
+</div></section>
+
+<section id="reserve" style="padding-top:0"><div class="wrap"><div class="res">
+  <div id="visit"><h2 class="serif">Reserve a table</h2><p class="sub">Birthdays, family dinners and corporate events. Private hall for up to 40 guests.</p>
+    <div class="hours"><div><span>Sat – Thu</span><span>12:00 PM – 11:00 PM</span></div><div><span>Friday</span><span>2:00 PM – 11:30 PM</span></div><div><span>📍 Address</span><span>Demo Avenue, Dhaka</span></div><div><span>☎ Phone</span><span>01X00-000000</span></div></div></div>
+  <form id="resForm">
+    <div class="row"><div><label>Name</label><input required></div><div><label>Phone</label><input required placeholder="01XXXXXXXXX"></div></div>
+    <div class="row"><div><label>Date</label><input type="date" required id="rd"></div><div><label>Time</label><select><option>1:00 PM</option><option>3:00 PM</option><option>7:00 PM</option><option>8:30 PM</option><option>10:00 PM</option></select></div></div>
+    <div><label>Guests</label><select id="rg"><option>2 people</option><option>4 people</option><option>6 people</option><option>8+ people</option></select></div>
+    <button class="btn b1">Confirm reservation</button>
+  </form>
+</div></div></section>
+
+<div class="cartbox" id="cartbox"></div>
+<div class="demo-foot">This is a demo website with a fictional restaurant, built by <a href="../index.html">Launch7 Digital</a>. <a href="../index.html#shop">Order your restaurant website →</a></div>
+<div class="toast" id="toast"></div>
+<script>
+const M=[["Kebabs","Chicken Tikka Kebab","Charcoal-grilled, mint chutney",320,"🍢","Best seller"],["Kebabs","Beef Seekh Kebab","Minced beef, spices, onion",380,"🍢",""],["Kebabs","Reshmi Kebab","Creamy, mild, melt-in-mouth",350,"🍢",""],["Rice","Mutton Kacchi","Aromatic basmati, slow-cooked",450,"🍛","Signature"],["Rice","Chicken Biryani","With egg and aloo",290,"🍛",""],["Curry","Butter Chicken","Rich tomato & butter gravy",360,"🍲",""],["Curry","Beef Bhuna","Dry, spicy, home-style",390,"🍲","Spicy"],["Breads","Butter Naan","Fresh from the tandoor",60,"🫓",""],["Breads","Garlic Naan","Garlic, coriander, butter",80,"🫓",""],["Drinks","Mango Lassi","Chilled yogurt shake",150,"🥭",""],["Drinks","Borhani","Spiced yogurt drink",90,"🥛",""],["Desserts","Firni","Rice pudding in clay bowl",120,"🍮",""]];
+const $=s=>document.querySelector(s);let tab="All",order={};
+const tabs=["All",...new Set(M.map(m=>m[0]))];const money=n=>"৳"+n.toLocaleString("en-IN");
+function render(){$("#tabs").innerHTML=tabs.map(t=>`<button class="${t===tab?'on':''}" data-t="${t}">${t}</button>`).join("");
+ $("#list").innerHTML=M.map((m,i)=>[m,i]).filter(([m])=>tab==="All"||m[0]===tab).map(([m,i])=>`<div class="m"><div class="e">${m[4]}</div><div><h3>${m[1]}${m[5]?`<span class="tag">${m[5]}</span>`:''}</h3><p>${m[2]}</p></div><div class="r"><b>${money(m[3])}</b><button data-a="${i}">+ Add</button></div></div>`).join("");}
+function renderOrder(){const ks=Object.keys(order);let tot=0,n=0;ks.forEach(k=>{tot+=M[k][3]*order[k];n+=order[k]});$("#oc").textContent=n;
+ $("#cartbox").classList.toggle("show",n>0);
+ $("#cartbox").innerHTML=`<b>Your order</b>${ks.map(k=>`<div class="l"><span>${order[k]}× ${M[k][1]}</span><span>${money(M[k][3]*order[k])}</span></div>`).join("")}<div class="l" style="border-top:1px solid #eee;margin-top:6px;padding-top:8px"><span>Delivery</span><span>${tot>=1000?"Free":money(60)}</span></div><div class="l"><b>Total</b><b>${money(tot+(tot>=1000?0:60))}</b></div><button class="btn" id="checkout">Checkout · Cash on delivery</button>`;}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-t],[data-a],#checkout,#ob");if(!t)return;
+ if(t.dataset.t){tab=t.dataset.t;render()}
+ else if(t.dataset.a){order[t.dataset.a]=(order[t.dataset.a]||0)+1;renderOrder()}
+ else if(t.id==="ob"){if(!Object.keys(order).length)$("#menu").scrollIntoView();}
+ else if(t.id==="checkout"){order={};renderOrder();toast("🔥 Order placed! It'll reach you in about 40 minutes.")}});
+$("#rd").min=new Date().toISOString().slice(0,10);
+$("#resForm").onsubmit=e=>{e.preventDefault();toast(`✅ Table for ${$("#rg").value} reserved. See you soon!`);e.target.reset();};
+render();renderOrder();
+</script>
+</body></html>

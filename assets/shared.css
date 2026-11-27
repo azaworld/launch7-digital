@@ -1,0 +1,32 @@
+/* ===== Shared by every page: dropdown mega-menu ===== */
+.mnav{display:flex;align-items:center;gap:2px}
+.mnav > a,.dd-t{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:500;color:#b9bfdc;background:none;border:0;cursor:pointer;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;gap:5px;transition:.2s}
+.mnav > a:hover,.dd-t:hover,.dd:focus-within .dd-t,.dd.open .dd-t{color:#fff;background:rgba(255,255,255,.08)}
+.dd-t::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);opacity:.7;transition:transform .25s}
+.dd{position:relative}
+.dd-m{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(8px);min-width:240px;padding:10px;border-radius:18px;background:rgba(8,11,24,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -15px rgba(0,0,0,.75);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .2s,transform .25s,visibility .2s;z-index:90}
+.dd-m::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+.dd:hover .dd-m,.dd:focus-within .dd-m,.dd.open .dd-m{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.dd:hover .dd-t::after,.dd.open .dd-t::after{transform:rotate(225deg) translate(-2px,-2px)}
+.dd-m a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:13.5px;color:#d3d7ec;white-space:nowrap}
+.dd-m a:hover{background:rgba(255,255,255,.07);color:#fff}
+.dd-m a i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06);flex:none;font-size:14px}
+/* wide menus centre on the whole top bar, not on their button */
+.nav{position:relative}
+@media(min-width:1181px){.dd:has(.mega){position:static}.dd:has(.mega) > .dd-m{top:calc(100% + 6px)}}
+.mega{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:6px;width:min(1120px,94vw)}
+.mega.two{grid-template-columns:repeat(2,minmax(230px,1fr));width:min(560px,94vw)}
+.mcol{display:flex;flex-direction:column;gap:1px;padding:4px}
+.mcat,.mh{font-size:11px !important;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,#19e3b1) !important;padding:6px 10px 8px !important}
+html[lang=bn] .mcat,html[lang=bn] .mh{letter-spacing:.02em}
+.mcat:hover{background:none !important;text-decoration:underline}
+.mall{grid-column:1/-1;justify-content:center;margin-top:4px;border-top:1px solid rgba(255,255,255,.08);border-radius:0 !important;padding-top:12px !important;font-weight:700;color:var(--accent,#19e3b1) !important}
+@media(max-width:1180px){
+  .mnav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;padding:10px;border-radius:18px;background:rgba(8,11,24,.98);border:1px solid rgba(255,255,255,.1);max-height:calc(100vh - 110px);overflow-y:auto;gap:2px}
+  .mnav.open{display:flex}
+  .mnav > a,.dd-t{width:100%;justify-content:space-between;font-size:15px;padding:12px}
+  .dd-m,.mega,.mega.two{position:static;transform:none;width:auto;min-width:0;display:none;opacity:1;visibility:visible;box-shadow:none;background:rgba(255,255,255,.03);margin:2px 0 6px;grid-template-columns:1fr}
+  .dd:hover .dd-m{display:none}
+  .dd.open .dd-m,.dd.open .mega{display:grid;transform:none}
+  .dd-m::before{display:none}
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PillPoint Pharmacy — Demo by Launch7 Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+body{background:#f4faf7;color:#10302a}
+:root{--g:#0f9d6b;--g2:#0b7a53;--y:#ffd24a}
+.top{background:#fff;position:sticky;top:40px;z-index:50;border-bottom:1px solid #dcefe6}
+.nav{display:flex;align-items:center;gap:18px;height:72px}
+.logo{font-weight:800;font-size:21px;color:var(--g2);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{font-style:normal;background:var(--g);color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.search{flex:1;display:flex;background:#f0f7f3;border:1px solid #cfe6db;border-radius:12px;overflow:hidden}
+.search input{flex:1;border:0;background:none;padding:12px 14px;outline:none;min-width:0}
+.cartb{position:relative;background:var(--g);color:#fff;border:0;padding:11px 16px;border-radius:12px;font-weight:700;white-space:nowrap}
+.cartb span{background:var(--y);color:#10302a;border-radius:99px;padding:1px 7px;margin-left:6px;font-size:12px}
+.hero{padding:44px 0}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.banner{background:linear-gradient(120deg,#0f9d6b,#0b7a53);color:#fff;border-radius:22px;padding:38px;position:relative;overflow:hidden}
+.banner::after{content:"💊";position:absolute;right:20px;bottom:-20px;font-size:150px;opacity:.25}
+.banner h1{font-size:clamp(28px,4vw,42px);line-height:1.15;font-weight:800;max-width:430px}
+.banner p{opacity:.9;margin:12px 0 22px;max-width:400px}
+.btn{border:0;border-radius:12px;padding:13px 20px;font-weight:700}
+.upload{background:#fff;border:2px dashed #9fd4bd;border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.upload h3{font-size:20px}.upload p{color:#557a6d;font-size:14px}
+.upload label{background:var(--y);text-align:center;padding:13px;border-radius:12px;font-weight:700;cursor:pointer}
+.upload input{display:none}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.nav{flex-wrap:wrap;height:auto;padding:12px 0}.search{order:3;flex-basis:100%}}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.cats button{border:1px solid #cfe6db;background:#fff;padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px;color:#3c6357}
+.cats button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.p{background:#fff;border-radius:16px;border:1px solid #dcefe6;padding:16px;display:flex;flex-direction:column}
+.p .img{height:110px;border-radius:12px;display:grid;place-items:center;font-size:46px;margin-bottom:12px}
+.p small{color:#6e8f84;font-size:12px}.p h3{font-size:15px;margin:2px 0}
+.p .rx{font-size:11px;font-weight:700;color:#c2410c;background:#fff1e6;padding:2px 7px;border-radius:6px;display:inline-block;margin-top:4px}
+.p .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px}
+.p b{font-size:17px}.p s{color:#9ab3aa;font-size:13px;margin-left:5px}
+.p button{background:#e7f6ef;color:var(--g2);border:0;border-radius:9px;padding:8px 12px;font-weight:700}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0}
+.perks div{background:#fff;border-radius:16px;padding:20px;border:1px solid #dcefe6;font-size:14px}
+.perks b{display:block;font-size:16px;margin:6px 0 2px}
+@media(max-width:800px){.perks{grid-template-columns:1fr 1fr}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#fff;z-index:1000;transform:translateX(105%);transition:.35s;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.drawer.open{transform:none}
+.drawer header{padding:18px 20px;border-bottom:1px solid #e5efe9;display:flex;justify-content:space-between;align-items:center}
+.drawer .items{flex:1;overflow:auto;padding:10px 20px}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eef5f1;font-size:14px}
+.ci button{border:1px solid #cfe6db;background:#fff;width:26px;height:26px;border-radius:7px}
+.drawer footer{padding:18px 20px;border-top:1px solid #e5efe9}
+.drawer footer .btn{width:100%;background:var(--g);color:#fff;margin-top:12px}
+h2{font-size:28px;font-weight:800;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="demo-bar">🔧 Live demo by Launch7 Digital <span class="hide-sm">· fictional pharmacy, cart works</span> <a href="../index.html#shop">Get a site like this →</a></div>
+<div class="top"><div class="wrap nav">
+  <a class="logo" href="#"><i>✚</i>PillPoint</a>
+  <div class="search"><input id="q" placeholder="Search medicine, e.g. Napa, Seclo, vitamin C…"></div>
+  <button class="cartb" id="cartb">🛒 Cart <span id="cc">0</span></button>
+</div></div>
+
+<div class="wrap">
+  <div class="hero"><div class="hero-grid">
+    <div class="banner"><h1>Genuine medicine at your door in 60 minutes.</h1><p>Up to 12% off on all medicines. Cash on delivery and bKash accepted across the city.</p><a class="btn" style="background:#fff;color:#0b7a53;display:inline-block" href="#shop">Order now</a></div>
+    <div class="upload"><h3>📄 Have a prescription?</h3><p>Upload a photo and our pharmacist will prepare your order and call you to confirm.</p><label>Upload prescription<input type="file" accept="image/*,.pdf" id="rx"></label></div>
+  </div></div>
+
+  <div id="shop"><h2>Shop by category</h2>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="perks">
+    <div>🚚<b>60-min delivery</b>Inside the city</div><div>✅<b>100% genuine</b>Sourced from licensed distributors</div><div>👨‍⚕️<b>Pharmacist support</b>Call or WhatsApp</div><div>💳<b>COD & bKash</b>Pay how you like</div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer"><header><b style="font-size:18px">Your cart</b><button class="btn" id="close" style="background:#f0f7f3;padding:8px 12px">✕</button></header><div class="items" id="items"></div><footer id="foot"></footer></aside>
+<div class="demo-foot">This is a demo website with a fictional pharmacy and sample products, built by <a href="../index.html">Launch7 Digital</a>. <a href="../index.html#shop">Order your pharmacy website →</a></div>
+<div class="toast" id="toast"></div>
+<script>
+const P=[["Pain & Fever","Paracetamol 500mg","10 tablets",12,13,"💊","#e8f6ff",0],["Pain & Fever","Ibuprofen 400mg","10 tablets",30,32,"💊","#e8f6ff",0],["Gastric","Omeprazole 20mg","14 capsules",84,90,"💊","#fff4e5",0],["Gastric","Antacid Suspension","200ml",95,100,"🧴","#fff4e5",0],["Vitamins","Vitamin C 250mg","30 chewables",120,135,"🍊","#fff7d6",0],["Vitamins","Calcium + D3","30 tablets",240,260,"🦴","#fff7d6",0],["Diabetes","Metformin 500mg","30 tablets",105,110,"💉","#fde8ef",1],["Diabetes","Glucometer Kit","with 25 strips",1450,1650,"🩸","#fde8ef",0],["Baby Care","Baby Diaper (M)","40 pcs",890,980,"👶","#efeaff",0],["Baby Care","Baby Lotion","200ml",320,350,"🧴","#efeaff",0],["Devices","Digital Thermometer","1 pc",250,300,"🌡️","#e6f7f1",0],["Devices","BP Monitor","Automatic",2450,2900,"❤️","#e6f7f1",0]];
+const $=s=>document.querySelector(s);let cat="All",cart={};
+const cats=["All",...new Set(P.map(p=>p[0]))];
+function money(n){return "৳"+n.toLocaleString("en-IN")}
+function render(){$("#cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join("");
+ const q=$("#q").value.toLowerCase();
+ const l=P.map((p,i)=>[p,i]).filter(([p])=>(cat==="All"||p[0]===cat)&&(p[1]+p[0]).toLowerCase().includes(q));
+ $("#grid").innerHTML=l.length?l.map(([p,i])=>`<div class="p"><div class="img" style="background:${p[6]}">${p[5]}</div><small>${p[0]}</small><h3>${p[1]}</h3><small>${p[2]}</small>${p[7]?'<span class="rx">Rx required</span>':''}<div class="row"><span><b>${money(p[3])}</b><s>${money(p[4])}</s></span><button data-add="${i}">+ Add</button></div></div>`).join(""):'<p>No medicine found. Upload your prescription and we\'ll source it.</p>';}
+function renderCart(){const ks=Object.keys(cart);$("#cc").textContent=ks.reduce((a,k)=>a+cart[k],0);
+ let tot=0;$("#items").innerHTML=ks.length?ks.map(k=>{const p=P[k];tot+=p[3]*cart[k];return `<div class="ci"><span>${p[5]} ${p[1]}<br><small style="color:#6e8f84">${money(p[3])} each</small></span><span><button data-m="${k}">−</button> ${cart[k]} <button data-add="${k}">+</button></span></div>`}).join(""):'<p style="padding:30px 0;color:#6e8f84;text-align:center">Your cart is empty.</p>';
+ const del=tot&&tot<500?40:0;
+ $("#foot").innerHTML=ks.length?`<div style="display:flex;justify-content:space-between"><span>Subtotal</span><b>${money(tot)}</b></div><div style="display:flex;justify-content:space-between;font-size:14px;color:#6e8f84"><span>Delivery</span><span>${del?money(del):"Free"}</span></div><button class="btn" id="order">Place order · ${money(tot+del)} (COD)</button>`:"";}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-c],[data-add],[data-m],#cartb,#close,#order");if(!t)return;
+ if(t.dataset.c){cat=t.dataset.c;render()}
+ else if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;renderCart();toast(`🛒 ${P[t.dataset.add][1]} added`)}
+ else if(t.dataset.m){cart[t.dataset.m]--;if(!cart[t.dataset.m])delete cart[t.dataset.m];renderCart()}
+ else if(t.id==="cartb")$("#drawer").classList.add("open");
+ else if(t.id==="close")$("#drawer").classList.remove("open");
+ else if(t.id==="order"){cart={};renderCart();$("#drawer").classList.remove("open");toast("✅ Order #PP"+Math.floor(1000+Math.random()*9000)+" placed. Our pharmacist will call you in 5 minutes.")}});
+$("#q").oninput=render;
+$("#rx").onchange=e=>{if(e.target.files[0])toast("📄 Prescription received: "+e.target.files[0].name+". We'll call you shortly.")};
+render();renderCart();
+</script>
+</body></html>
