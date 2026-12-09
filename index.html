@@ -1039,9 +1039,9 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
 <section id="work">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow">Live demos</span>
-      <h2 class="title">Click it. Try it. <span class="grad">Get one like it.</span></h2>
-      <p class="lead">Real, working websites for hospitals, doctors, pharmacies, restaurants and online shops. Book, search and order: everything works.</p>
+      <span class="eyebrow">Our work</span>
+      <h2 class="title">Sites we built. <span class="grad">Demos you can try.</span></h2>
+      <p class="lead">Live websites Launch7 built for founders, executives, publishers, families and online stores, plus working demos for hospitals, doctors, pharmacies, restaurants and shops. Click any of them.</p>
     </div>
     <div class="tabs" id="pfTabs" style="justify-content:center;margin-top:36px"></div>
     <div class="pf-grid" id="pfGrid"></div>
@@ -1809,6 +1809,21 @@ const REVIEWS = [];
    When you finish real client projects, add them here:
    img: screenshot path · result: a REAL result · live: link · demo:false for real clients */
 const PORTFOLIO = [
+  /* Real websites built by Launch7 (live client and own projects) */
+  {cat:"Personal brands",n:"Audrika Eshna Purbasha",d:"Personal brand site for an advocate, researcher and writer working for gender justice and youth in Bangladesh.",tags:["Personal brand","Speaker bio","Bangla + English"],c1:"#7a1f5c",c2:"#2a0b25",img:"assets/work/audrika.jpg",result:"",live:"https://audrika-eshna-purbasha.vercel.app/",demo:false},
+  {cat:"Personal brands",n:"Sharif Md. Abid",d:"Leadership profile for the MD & CEO of Guide Doctors Chamber, a healthcare and B2B leader with 21 years of experience.",tags:["Executive profile","Healthcare","Animated"],c1:"#4f46e5",c2:"#0b1026",img:"assets/work/sharif.jpg",result:"",live:"https://www.sharif-abid.xyz/",demo:false},
+  {cat:"Personal brands",n:"Timothy Munro Roberts",d:"Executive profile for a technology founder, enterprise architect and AI platform designer.",tags:["Executive profile","Portfolio","Animated"],c1:"#7c3aed",c2:"#0b1026",img:"assets/work/timothy.jpg",result:"",live:"https://timothymunroroberts.com/",demo:false},
+  {cat:"Business & e-commerce",n:"Platformz",d:"Company website for a custom software, integrations and automation firm, with an interactive 3D story and project requests.",tags:["Company site","3D","Lead capture"],c1:"#2563eb",c2:"#0f172a",img:"assets/work/platformz.jpg",result:"",live:"https://platformz.ai/",demo:false},
+  {cat:"Business & e-commerce",n:"FUR4 deShedding Tool",d:"Product store for a pet deshedding tool, with order tracking, a help centre and multi-currency checkout.",tags:["E-commerce","Product launch","Multi-currency"],c1:"#0ea5e9",c2:"#f97316",img:"assets/work/fur4.jpg",result:"",live:"https://fur4.com/",demo:false},
+  {cat:"Business & e-commerce",n:"Lora Lee Roberts Watercolors",d:"Online shop for an artist's original watercolour prints, with catalogue, cart and checkout.",tags:["Online shop","Art","Catalogue"],c1:"#b91c1c",c2:"#3f0d0d",img:"assets/work/lorawatercolor.jpg",result:"",live:"https://lorawatercolor.com/",demo:false},
+  {cat:"Media & blogs",n:"AZA XECUTION Podcast",d:"Podcast website with an episode library, guest applications, sponsors and Bangla + English content.",tags:["Podcast","Episodes","Bangla + English"],c1:"#ef4444",c2:"#111111",img:"assets/work/azapodcast.jpg",result:"",live:"https://azapodcast.com/",demo:false},
+  {cat:"Media & blogs",n:"Single Pane of Glass",d:"Technical publication about dashboards, control towers and operational decision systems.",tags:["Publication","Newsletter","Long-form"],c1:"#06b6d4",c2:"#0b1026",img:"assets/work/singlepane.jpg",result:"",live:"https://singlepaneofglass.blog/",demo:false},
+  {cat:"Media & blogs",n:"Operational Visibility",d:"Publication about commerce architecture, supply chains, fulfilment, observability and operational AI.",tags:["Publication","Newsletter","Long-form"],c1:"#15803d",c2:"#0b2a17",img:"assets/work/opvis.jpg",result:"",live:"https://operationalvisibility.blog/",demo:false},
+  {cat:"Family legacy & art",n:"Lora Lee Roberts",d:"Family-curated biography of a St. Louis watercolour artist and entrepreneur, with her art, poems and timeline.",tags:["Biography","Archive","Gallery"],c1:"#9f1239",c2:"#3b0a1a",img:"assets/work/loralee.jpg",result:"",live:"https://loraleeroberts.com/",demo:false},
+  {cat:"Family legacy & art",n:"Monty Roberts life archive",d:"Digital life archive of a marketing executive and motorsports pioneer: biography, NASCAR history, family and timeline.",tags:["Life archive","Biography","Timeline"],c1:"#b45309",c2:"#3b1d06",img:"assets/work/monty.jpg",result:"",live:"https://montyroberts.life/",demo:false},
+  {cat:"Family legacy & art",n:"Peter Munro Roberts",d:"Memorial and business-history archive of a telecom entrepreneur and early broadband pioneer.",tags:["Memorial","Business history","Timeline"],c1:"#1e40af",c2:"#0b1a3b",img:"assets/work/peter.jpg",result:"",live:"https://petermunroroberts.com/",demo:false},
+  {cat:"Family legacy & art",n:"Gary Roberts",d:"Life story of a U.S. Air Force veteran, geospatial professional and award-winning photographer, with his photography.",tags:["Biography","Photography","Legacy"],c1:"#166534",c2:"#0b2a17",img:"assets/work/gary.jpg",result:"",live:"https://garyroberts.me/",demo:false},
+  /* Working demos (fictional businesses) in /samples */
   {cat:"Healthcare",n:"Hospital website",d:"Departments, doctor search, online appointment booking and 24/7 emergency info.",tags:["Website","Booking","Doctor search"],c1:"#0b6bcb",c2:"#08356a",h:"Trusted care, 24 hours a day",s:"Book appointment · Find a doctor",img:"",result:"",live:"samples/hospital.html",demo:true},
   {cat:"Healthcare",n:"Doctor profile",d:"Personal doctor website with chambers, fees, treatments and serial booking by time slot.",tags:["Profile","Serial booking","Online consult"],c1:"#0e7c86",c2:"#0a3f57",h:"Consultant Cardiologist",s:"Book serial · 2 chambers",img:"",result:"",live:"samples/doctor.html",demo:true},
   {cat:"Healthcare",n:"Online pharmacy",d:"Medicine search, categories, cart, prescription upload and 60-minute delivery.",tags:["E-commerce","Rx upload","COD"],c1:"#0f9d6b",c2:"#0b7a53",h:"Medicine in 60 minutes",s:"Upload prescription · COD",img:"",result:"",live:"samples/pharmacy.html",demo:true},
@@ -2210,7 +2225,7 @@ function renderPortfolio(){
       : `<div class="mock ${p.app?'app':''}"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-hero" style="background:linear-gradient(135deg,${p.c1},${p.c2})">${esc(p.h)}<small>${esc(p.s)}</small></div><div class="mock-row"><span></span><span></span>${p.app?'':'<span></span>'}</div></div></div>`;
     const tag = p.live ? "a" : "div", attrs = p.live ? ` href="${esc(p.live)}" target="_blank" rel="noopener"` : "";
     return `<article class="pf glass tilt">
-      <${tag} class="pf-shot"${attrs} style="display:block;background:radial-gradient(circle at 30% 0%,${p.c1}55,transparent 70%),radial-gradient(circle at 100% 100%,${p.c2}55,transparent 70%)">${shot}${p.demo?'<span class="pf-label">▶ Live demo</span>':''}</${tag}>
+      <${tag} class="pf-shot"${attrs} style="display:block;background:radial-gradient(circle at 30% 0%,${p.c1}55,transparent 70%),radial-gradient(circle at 100% 100%,${p.c2}55,transparent 70%)">${shot}<span class="pf-label">${p.demo?'▶ Live demo':'✓ Built by Launch7'}</span></${tag}>
       <div class="pf-body"><span class="pf-cat">${esc(p.cat)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
         <div class="pf-tags">${p.tags.map(t => `<span class="badge">${esc(t)}</span>`).join("")}</div>
         ${p.result?`<div class="pf-res">📈 ${esc(p.result)}</div>`:''}

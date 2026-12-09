@@ -3,3 +3,7 @@ launch-checklist.md
 .DS_Store
 .claude/
 node_modules/
+# the Business Kit is the paid product: keep it out of the public website repo
+kit/
+# lead lists: private contact data, never publish
+leads/
