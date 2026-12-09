@@ -22,7 +22,7 @@
     $$("[data-bdt]").forEach(function(el){ el.textContent = money(+el.dataset.bdt) + (el.dataset.per ? tr(el.dataset.per) : ""); });
     $$("[data-cur]").forEach(function(b){ b.classList.toggle("on", b.dataset.cur === cur); });
   }
-  function setTheme(t){ document.documentElement.dataset.theme = t; localStorage.setItem("l7theme", t); $$("[data-theme-set]").forEach(function(b){ b.classList.toggle("on", b.dataset.themeSet === t); }); }
+  function setTheme(t){ document.documentElement.dataset.theme = t; localStorage.setItem("shTheme", t); $$("[data-theme-set]").forEach(function(b){ b.classList.toggle("on", b.dataset.themeSet === t); }); }
   function cart(){ try { return JSON.parse(localStorage.getItem("l7cart") || "[]"); } catch(e){ return []; } }
   function count(){ var n = cart().reduce(function(a, i){ return a + i.qty; }, 0), c = $("#cc"); if(c){ c.textContent = lang === "bn" ? bnNum(n) : n; c.classList.toggle("show", n > 0); } }
   var tt;
@@ -55,7 +55,7 @@
   }
   var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }); }, {threshold:.08});
   $$(".reveal").forEach(function(el){ io.observe(el); });
-  setTheme(document.documentElement.dataset.theme || "midnight");
+  setTheme(document.documentElement.dataset.theme || "bangla");
   translate(); prices(); count();
   var y = $("#yr"); if(y) y.textContent = new Date().getFullYear();
 })();

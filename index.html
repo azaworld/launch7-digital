@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.dataset.theme = localStorage.getItem("l7theme") || "midnight";</script>
+<script>document.documentElement.dataset.theme = localStorage.getItem("shTheme") || "bangla";</script>
 <script>
 /* ===== MARKETING TRACKING — paste your IDs here to switch them on =====
    metaPixel: from Meta Events Manager (e.g. "123456789012345")
@@ -882,8 +882,8 @@ footer{border-top:1px solid rgba(242,84,27,.35);background-image:radial-gradient
         <button class="theme-btn" id="themeBtn" aria-label="Change theme" aria-expanded="false"><i></i></button>
         <div class="theme-menu" id="themeMenu" role="menu">
           <small>Choose a theme</small>
-          <button data-theme-set="midnight"><span style="background:linear-gradient(135deg,#6d5dfc,#19e3b1)"></span>Midnight AI</button>
           <button data-theme-set="bangla"><span style="background:linear-gradient(135deg,#e8364f 0 45%,#14d98a 55%)"></span>Bangla Pride 🇧🇩</button>
+          <button data-theme-set="midnight"><span style="background:linear-gradient(135deg,#6d5dfc,#19e3b1)"></span>Midnight AI</button>
           <button data-theme-set="sunset"><span style="background:linear-gradient(135deg,#ff6a3d,#ffd23f)"></span>Sunset Gold</button>
           <button data-theme-set="ocean"><span style="background:linear-gradient(135deg,#2f7cff,#22e4ff)"></span>Ocean Blue</button>
         </div>
@@ -2767,7 +2767,7 @@ document.addEventListener("click", e => { if(e.target.closest('a[href*="wa.me"]'
 
 /* ===== THEMES ===== */
 function setTheme(name){
-  document.documentElement.dataset.theme = name; localStorage.setItem("l7theme", name);
+  document.documentElement.dataset.theme = name; localStorage.setItem("shTheme", name);
   $$("[data-theme-set]").forEach(b => b.classList.toggle("on", b.dataset.themeSet === name));
   const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   document.querySelector('meta[name="theme-color"]').content = bg;
@@ -2779,7 +2779,7 @@ document.addEventListener("click", e => {
   if(b){ setTheme(b.dataset.themeSet); toast("🎨 " + b.textContent.trim()); }
   if(!e.target.closest(".theme-pick")) $("#themeMenu").classList.remove("open");
 });
-setTheme(document.documentElement.dataset.theme || "midnight");
+setTheme(document.documentElement.dataset.theme || "bangla");
 
 /* ===== HOOK 1: offer bar (dismiss is remembered for this visit) ===== */
 if(!sessionStorage.getItem("l7offerX")) document.body.classList.add("has-offer");

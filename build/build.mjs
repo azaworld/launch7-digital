@@ -109,7 +109,7 @@ function page({base, title, titleBn, desc, body}){
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.dataset.theme = localStorage.getItem("l7theme") || "midnight";</script>
+<script>document.documentElement.dataset.theme = localStorage.getItem("shTheme") || "bangla";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)} — Shuru</title>
 <meta name="description" content="${esc(desc)}">
@@ -133,8 +133,8 @@ function page({base, title, titleBn, desc, body}){
     <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
   </div>
   <div class="theme-menu" id="themeMenu">
-    <button data-theme-set="midnight"><span style="background:linear-gradient(135deg,#6d5dfc,#19e3b1)"></span>Midnight AI</button>
     <button data-theme-set="bangla"><span style="background:linear-gradient(135deg,#e8364f 0 45%,#14d98a 55%)"></span>Bangla Pride 🇧🇩</button>
+    <button data-theme-set="midnight"><span style="background:linear-gradient(135deg,#6d5dfc,#19e3b1)"></span>Midnight AI</button>
     <button data-theme-set="sunset"><span style="background:linear-gradient(135deg,#ff6a3d,#ffd23f)"></span>Sunset Gold</button>
     <button data-theme-set="ocean"><span style="background:linear-gradient(135deg,#2f7cff,#22e4ff)"></span>Ocean Blue</button>
   </div>
