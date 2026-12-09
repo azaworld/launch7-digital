@@ -1,4 +1,4 @@
-/* ===== AzaUp inner pages (services, categories, solutions) ===== */
+/* ===== Shuru inner pages (services, categories, solutions) ===== */
 :root{--bg:#05070f;--bg-2:#0a0e1c;--glass:rgba(255,255,255,.045);--glass-2:rgba(255,255,255,.08);--edge:rgba(255,255,255,.09);--edge-2:rgba(255,255,255,.16);--text:#eef0fa;--muted:#959cbd;--dim:#646b8c;--brand:#6d5dfc;--brand-2:#a594ff;--accent:#19e3b1;--pink:#ff4f9a;--amber:#ffb547;--brand-rgb:109,93,252;--brand2-rgb:165,148,255;--accent-rgb:25,227,177;--pink-rgb:255,79,154}
 html[data-theme="bangla"]{--bg:#030a07;--bg-2:#07130d;--brand:#e8364f;--brand-2:#ff7a8c;--accent:#14d98a;--pink:#ff4d6d;--brand-rgb:232,54,79;--brand2-rgb:255,122,140;--accent-rgb:20,217,138;--pink-rgb:255,77,109}
 html[data-theme="sunset"]{--bg:#0d0705;--bg-2:#160d09;--brand:#ff6a3d;--brand-2:#ffb26b;--accent:#ffd23f;--pink:#ff4f9a;--brand-rgb:255,106,61;--brand2-rgb:255,178,107;--accent-rgb:255,210,63;--pink-rgb:255,79,154}
