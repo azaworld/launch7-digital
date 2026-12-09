@@ -7,3 +7,5 @@ node_modules/
 kit/
 # lead lists: private contact data, never publish
 leads/
+firebase-debug.log
+*.log
