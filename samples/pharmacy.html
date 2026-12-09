@@ -32,7 +32,9 @@ body{background:#f4faf7;color:#10302a}
 .cats button{border:1px solid #cfe6db;background:#fff;padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px;color:#3c6357}
 .cats button.on{background:var(--g);color:#fff;border-color:var(--g)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.p{background:#fff;border-radius:16px;border:1px solid #dcefe6;padding:16px;display:flex;flex-direction:column}
+.p{background:#fff;border-radius:16px;border:1px solid #dcefe6;padding:16px;display:flex;flex-direction:column;min-width:0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:420px){.grid{gap:10px}.p{padding:12px}}
 .p .img{height:110px;border-radius:12px;display:grid;place-items:center;font-size:46px;margin-bottom:12px}
 .p small{color:#6e8f84;font-size:12px}.p h3{font-size:15px;margin:2px 0}
 .p .rx{font-size:11px;font-weight:700;color:#c2410c;background:#fff1e6;padding:2px 7px;border-radius:6px;display:inline-block;margin-top:4px}

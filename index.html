@@ -793,6 +793,30 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
 .lang button{min-width:38px}
 @media(max-width:520px){.logo{font-size:0;gap:0}.nav{padding-left:12px}.nav-r{gap:6px}.cur button{padding:7px 8px}.cur:not(.lang){display:none}.theme-btn,.cart-btn{width:40px;height:40px}}
 
+
+/* ===== Phones: swipe rows instead of very long stacks ===== */
+.swipe-hint{display:none}
+.cat-sec,.cat-row{display:contents}
+@media(max-width:640px){
+  .m-swipe{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:86%;gap:12px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-left:-22px!important;margin-right:-22px!important;padding:6px 22px 10px!important;scroll-padding:0 22px;scrollbar-width:none;perspective:none!important;align-items:stretch}
+  .m-swipe::-webkit-scrollbar{display:none}
+  .m-swipe > *{scroll-snap-align:start;min-width:0}
+  .m-swipe > .usp.big{grid-column:auto}
+  #prodGrid:not(.m-swipe){display:block}
+  .cat-sec{display:block;margin-top:26px}
+  .cat-sec:first-child{margin-top:0}
+  .cat-sec .cat-group{margin:0 0 12px}
+  .swipe-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;font-weight:600;color:var(--muted)}
+  .swipe-hint .sh-bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+  .swipe-hint .sh-bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:3px;transition:width .15s}
+  .swipe-hint b{color:#fff;font-weight:700;white-space:nowrap}
+  .compare table{min-width:0;font-size:12.5px}
+  .compare th,.compare td{padding:11px 8px}
+  .compare th{font-size:13px}
+  .compare td:first-child{width:31%}
+  .pf-links{flex-wrap:wrap;gap:10px 16px}
+  .pf-links a,.pf-links button{white-space:nowrap}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
   .reveal{opacity:1;transform:none}
@@ -940,7 +964,7 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
       <p class="lead">Pick your industry or your goal. Each card shows the problem, what we build and the impact. Tap a card to flip it.</p>
     </div>
     <div class="sol-switch" id="solSwitch"><button class="on" data-solt="industry">By industry</button><button data-solt="goal">By goal</button></div>
-    <div class="sol-grid" id="solGrid"></div>
+    <div class="m-swipe sol-grid" id="solGrid"></div>
   </div>
 </section>
 
@@ -977,7 +1001,7 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
       <h2 class="title">What other agencies <span class="grad">don't give you.</span></h2>
       <p class="lead">Most agencies hide prices, build and disappear, or run ads and stop at clicks. We built Launch7 to fix all of it.</p>
     </div>
-    <div class="usp-grid">
+    <div class="m-swipe usp-grid">
       <div class="usp glass tilt reveal"><div class="num pop">01</div><div class="ic pop">🗣️</div><h3 class="pop">Just tell us. No brief needed</h3><p class="pop">Describe your need or problem in one line, or a voice note. We turn it into a full plan.</p></div>
       <div class="usp glass tilt reveal"><div class="num pop">02</div><div class="ic pop">🏷️</div><h3 class="pop">Clear prices, buy online</h3><p class="pop">Every service has a price and three levels. Add to cart, check out in 2 minutes. No "DM for price".</p></div>
       <div class="usp glass tilt reveal"><div class="num pop">03</div><div class="ic pop">⚡</div><h3 class="pop">Live in 7 days</h3><p class="pop">Launch-level projects go live in 7 days, or you get 10% back for every day we're late.</p></div>
@@ -1035,7 +1059,7 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
       <h2 class="title">Or take the whole system, <span class="grad">sized for you.</span></h2>
       <p class="lead">Bundles cost less than buying each service on its own. Ad spend goes straight to Meta/Google, never to us.</p>
     </div>
-    <div class="bundles" id="bundleGrid"></div>
+    <div class="m-swipe bundles" id="bundleGrid"></div>
   </div>
 </section>
 
@@ -1071,7 +1095,7 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
       <p class="lead">Live websites Launch7 built for founders, executives, publishers, families and online stores, plus working demos for hospitals, doctors, pharmacies, restaurants and shops. Click any of them.</p>
     </div>
     <div class="tabs" id="pfTabs" style="justify-content:center;margin-top:36px"></div>
-    <div class="pf-grid" id="pfGrid"></div>
+    <div class="m-swipe pf-grid" id="pfGrid"></div>
   </div>
 </section>
 
@@ -1084,7 +1108,7 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
       <h2 class="title">From cart to <span class="grad">live in 7 days.</span></h2>
       <p class="lead">You always know what's happening, what it costs and when it's done.</p>
     </div>
-    <div class="steps">
+    <div class="m-swipe steps">
       <div class="step glass tilt reveal"><div class="day pop">Day 0</div><div class="big pop">01</div><h3 class="pop">Order</h3><p class="pop">Add services to cart and check out, or ask for a free audit first.</p><div class="get pop">You get: <b>written plan in 2 hours</b></div></div>
       <div class="step glass tilt reveal"><div class="day pop">Day 1</div><div class="big pop">02</div><h3 class="pop">Kickoff</h3><p class="pop">Pay 50%, share logo, photos and info. We open your WhatsApp group.</p><div class="get pop">You get: <b>your own project manager</b></div></div>
       <div class="step glass tilt reveal"><div class="day pop">Day 2–6</div><div class="big pop">03</div><h3 class="pop">Build</h3><p class="pop">Store, content, tracking, AI and automations built in parallel.</p><div class="get pop">You get: <b>daily preview links</b></div></div>
@@ -1131,7 +1155,7 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
     <!-- REVIEWS: shows only real reviews from the REVIEWS list in the script -->
     <div id="reviewsWrap" style="margin-top:56px">
       <div class="center"><span class="eyebrow">Reviews</span><h3 class="disp" style="font-size:30px;margin:12px 0 26px">What clients say</h3></div>
-      <div class="rv-grid" id="reviews"></div>
+      <div class="m-swipe rv-grid" id="reviews"></div>
       <div class="center" style="margin-top:22px"><a class="btn btn-glass btn-sm" href="https://www.upwork.com/freelancers/~01b1ba72ba57683f43" target="_blank" rel="noopener">⭐ Read verified 5.0 reviews on Upwork ↗</a></div>
     </div>
   </div>
@@ -2220,8 +2244,10 @@ function renderShop(){
       <a class="btn btn-glass btn-sm" href="category/${catSlug(c)}.html">${L("View category →")}</a></div>`; };
   if(cat === "All" && !q){
     $("#catInfo").innerHTML = "";
-    $("#prodGrid").innerHTML = cats.filter(c => c !== "All").map(c => groupHead(c) + PRODUCTS.filter(p => p.c === c).map(prodCard).join("")).join("");
+    $("#prodGrid").classList.remove("m-swipe");
+    $("#prodGrid").innerHTML = cats.filter(c => c !== "All").map(c => `<div class="cat-sec">${groupHead(c)}<div class="cat-row m-swipe">${PRODUCTS.filter(p => p.c === c).map(prodCard).join("")}</div></div>`).join("");
   } else {
+    $("#prodGrid").classList.toggle("m-swipe", list.length > 1);
     $("#prodGrid").innerHTML = list.length ? list.map(prodCard).join("") : `<div class="empty">${L("No service matches")} "${esc(query)}". <a href="#contact" style="color:var(--accent)">${L("Ask us, we probably do it →")}</a></div>`;
   }
   bindTilt($("#prodGrid"));
@@ -2736,6 +2762,39 @@ new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
 if(lang !== "en") setLang(lang);
 
 if(document.readyState === "complete") initScene(); else addEventListener("load", initScene);
+
+/* PHONES: swipe rows get a progress bar and "2 / 18" counter */
+(function(){
+  function upd(row, hint){
+    if (!hint) return;
+    if (!row.classList.contains("m-swipe")) { hint.style.display = "none"; return; }
+    const items = [...row.children].filter(c => getComputedStyle(c).display !== "none");
+    const n = items.length; hint.style.display = n > 1 ? "" : "none"; if (!n) return;
+    const w = items[0].getBoundingClientRect().width + 12;
+    const i = Math.min(n, Math.round(row.scrollLeft / w) + 1);
+    const bn = document.documentElement.lang === "bn";
+    const num = x => bn ? String(x).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]) : x;
+    hint.querySelector("span").textContent = i < n ? (bn ? "সোয়াইপ করুন →" : "Swipe for more →") : (bn ? "← শুরুতে ফিরুন" : "← Swipe back");
+    hint.querySelector("b").textContent = num(i) + " / " + num(n);
+    hint.querySelector("i").style.width = (i / n * 100) + "%";
+  }
+  const hintOf = row => row.nextElementSibling?.classList.contains("swipe-hint") ? row.nextElementSibling : null;
+  function setup(row){
+    if (row.dataset.sw) return; row.dataset.sw = 1;
+    const hint = document.createElement("div"); hint.className = "swipe-hint";
+    hint.innerHTML = '<span></span><div class="sh-bar"><i></i></div><b></b>';
+    row.after(hint);
+    let t; row.addEventListener("scroll", () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => upd(row, hint)); }, {passive:true});
+    new MutationObserver(() => { row.scrollLeft = 0; upd(row, hint); }).observe(row, {childList:true, attributes:true, attributeFilter:["class"]});
+    upd(row, hint);
+  }
+  const all = () => $$(".m-swipe, #prodGrid");
+  const refresh = () => { $$(".m-swipe, #prodGrid").forEach(setup); all().forEach(r => upd(r, hintOf(r))); };
+  refresh();
+  new MutationObserver(refresh).observe($("#prodGrid"), {childList:true});
+  addEventListener("resize", () => all().forEach(r => upd(r, hintOf(r))));
+  new MutationObserver(() => all().forEach(r => upd(r, hintOf(r)))).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
+})();
 </script>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Website preview">
   <div class="pv-win">

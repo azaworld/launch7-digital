@@ -9,9 +9,12 @@ img{max-width:100%}
 .demo-bar a{background:#fff;color:#1b1340;padding:5px 12px;border-radius:99px;font-weight:700;white-space:nowrap}
 .demo-bar span.hide-sm{opacity:.9}
 @media(max-width:640px){.demo-bar span.hide-sm{display:none}}
+@media(max-width:420px){.demo-bar{gap:8px;font-size:12px;padding:0 8px}.demo-bar a{padding:4px 10px}}
 .demo-foot{text-align:center;padding:26px 16px;font:500 13px Inter,sans-serif;color:#6b7280;border-top:1px solid rgba(0,0,0,.08)}
 .demo-foot a{color:#6d5dfc;font-weight:700}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:#111827;color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;font-size:14px;z-index:998;transition:transform .35s cubic-bezier(.3,1.4,.5,1);box-shadow:0 20px 40px -10px rgba(0,0,0,.4);max-width:92vw}
 .toast.show{transform:translate(-50%,0)}
 input,select,textarea{font:inherit}
+/* phones: let grid/flex boxes shrink to the screen instead of their widest text */
+@media(max-width:640px){div,article,section,li{min-width:0}}
