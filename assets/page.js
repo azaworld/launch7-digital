@@ -1,4 +1,4 @@
-/* ===== Launch7 inner pages: language, theme, currency, cart (shared with the home page via localStorage) ===== */
+/* ===== AzaUp inner pages: language, theme, currency, cart (shared with the home page via localStorage) ===== */
 (function(){
   var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var BN = window.L7_BN || {}, USD_RATE = window.L7_USD_RATE || 120, HOME = document.body.dataset.home || "../index.html";

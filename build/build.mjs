@@ -1,5 +1,5 @@
 /* =====================================================================
-   Launch7 page builder
+   AzaUp page builder
    Reads the data (services, solutions, prices, Bangla text) straight from
    index.html and generates one page per service, category and solution,
    plus the dropdown menu, sitemap and robots.txt.
@@ -64,7 +64,7 @@ const EXTRA = {
   "Pick a category, open any service to see what it does, the result you get and the price.":"একটি ক্যাটাগরি বেছে নিন, যেকোনো সার্ভিস খুলে দেখুন এটা কী করে, আপনি কী ফল পাবেন আর দাম কত।",
   "Ready-made plans for your industry or goal. Open one to see exactly what our team does, the timeline and the price.":"আপনার ইন্ডাস্ট্রি বা লক্ষ্যের জন্য রেডিমেড প্ল্যান। খুলে দেখুন আমাদের টিম ঠিক কী করবে, কত দিন লাগবে আর দাম কত।",
   "Solutions for every business":"সব ব্যবসার জন্য সমাধান","The problem":"সমস্যা","What we build":"আমরা যা বানাব","Impact":"প্রভাব","Timeline":"সময়সীমা",
-  "Starting price":"শুরুর দাম","starting price · final quote after a free call":"শুরুর দাম · ফ্রি কলের পর চূড়ান্ত কোট","What the Launch7 team does":"Launch7 টিম যা করবে",
+  "Starting price":"শুরুর দাম","starting price · final quote after a free call":"শুরুর দাম · ফ্রি কলের পর চূড়ান্ত কোট","What the AzaUp team does":"AzaUp টিম যা করবে",
   "Let's build it together":"চলুন একসাথে বানাই","Tell us what you need. We'll do the rest.":"আপনার কী দরকার বলুন। বাকিটা আমরা করব।","Get my solution →":"আমার সমাধান নিন →",
   "First version in 7 days":"৭ দিনে প্রথম ভার্সন","Why it matters":"কেন দরকার","Services in this category":"এই ক্যাটাগরির সার্ভিস","Live demos":"লাইভ ডেমো",
   "✨ Ask the advisor":"✨ অ্যাডভাইজারকে জিজ্ঞেস করুন","Theme":"থিম","Most chosen solution":"সবচেয়ে জনপ্রিয় সমাধান",
@@ -93,9 +93,9 @@ function NAV(base, home){
       <div class="dd"><button class="dd-t" aria-expanded="false">Services</button><div class="dd-m mega">${services}<a class="mall" href="${base}services/index.html">All services →</a></div></div>
       <div class="dd"><button class="dd-t" aria-expanded="false">Solutions</button><div class="dd-m mega two"><div class="mcol"><span class="mh">By industry</span>${sol("industry")}</div><div class="mcol"><span class="mh">By goal</span>${sol("goal")}</div><a class="mall" href="${base}solutions/index.html">All solutions →</a></div></div>
       <a href="${h("#bundles")}">Packages</a>
-      <div class="dd"><button class="dd-t" aria-expanded="false">Live demos</button><div class="dd-m">${D.PORTFOLIO.map(p => `<a href="${base}${p.live}" target="_blank" rel="noopener"><i>▶</i>${esc(p.n)}</a>`).join("")}</div></div>
+      <div class="dd"><button class="dd-t" aria-expanded="false">Live demos</button><div class="dd-m">${D.PORTFOLIO.filter(p => p.demo).map(p => `<a href="${base}${p.live}" target="_blank" rel="noopener"><i>▶</i>${esc(p.n)}</a>`).join("")}<a class="mall" href="${h("#work")}">Sites we built →</a></div></div>
       <div class="dd"><button class="dd-t" aria-expanded="false">Company</button><div class="dd-m">
-        <a href="${h("#why")}"><i>🏆</i>Why Launch7</a><a href="${h("#founder")}"><i>👤</i>Founder</a><a href="${h("#process")}"><i>🧭</i>How it works</a><a href="${h("#faq")}"><i>❓</i>FAQ</a><a href="${h("#contact")}"><i>💬</i>Contact</a>
+        <a href="${h("#why")}"><i>🏆</i>Why AzaUp</a><a href="${h("#founder")}"><i>👤</i>Founder</a><a href="${h("#process")}"><i>🧭</i>How it works</a><a href="${h("#faq")}"><i>❓</i>FAQ</a><a href="${h("#contact")}"><i>💬</i>Contact</a>
         <a href="${base}privacy.html"><i>🔒</i>Privacy</a><a href="${base}terms.html"><i>📄</i>Terms</a><a href="${base}refund.html"><i>↩️</i>Refund policy</a></div></div>
     </nav><!--/NAV-->`;
 }
@@ -111,10 +111,10 @@ function page({base, title, titleBn, desc, body}){
 <meta charset="UTF-8">
 <script>document.documentElement.dataset.theme = localStorage.getItem("l7theme") || "midnight";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(title)} — Launch7 Digital</title>
+<title>${esc(title)} — AzaUp</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Launch7 Digital">
-<meta property="og:title" content="${esc(title)} — Launch7 Digital"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AzaUp">
+<meta property="og:title" content="${esc(title)} — AzaUp"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${url("og-image.png")}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="${base}favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,9 +122,9 @@ function page({base, title, titleBn, desc, body}){
 <link rel="stylesheet" href="${base}assets/page.css"><link rel="stylesheet" href="${base}assets/shared.css">
 <script src="${base}assets/track.js"></script>
 </head>
-<body data-home="${base}index.html"${titleBn ? ` data-title-bn="${esc(titleBn)} — Launch7 Digital"` : ""}>
+<body data-home="${base}index.html"${titleBn ? ` data-title-bn="${esc(titleBn)} — AzaUp"` : ""}>
 <header><div class="nav">
-  <a class="logo" href="${base}index.html"><span class="logo-mark">L7</span>Launch7</a>
+  <a class="logo" href="${base}index.html"><span class="logo-mark">A↑</span>AzaUp</a>
   ${NAV(base, false)}
   <div class="nav-r">
     <div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="bn">বাং</button></div>
@@ -149,7 +149,7 @@ ${body}
 </section>
 </div></main>
 <footer><div class="wrap row">
-  <span>© <span id="yr"></span> Launch7 Digital. All rights reserved.</span>
+  <span>© <span id="yr"></span> AzaUp. All rights reserved.</span>
   <nav><a href="${base}index.html">Home</a><a href="${base}services/index.html">All services</a><a href="${base}solutions/index.html">All solutions</a><a href="${base}privacy.html">Privacy</a><a href="${base}terms.html">Terms</a><a href="${base}refund.html">Refund policy</a></nav>
 </div></footer>
 <div class="m-cta"><a class="btn btn-glass" href="https://wa.me/${D.WHATSAPP}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn btn-mint" href="${base}index.html#top">✨ Ask the advisor</a></div>
@@ -196,7 +196,7 @@ D.PRODUCTS.forEach(p => {
     <p class="lead">${esc(p.d)}</p>
     <div class="meta"><span class="badge">⏱️ ${esc(p.time)}</span>${p.hot ? `<span class="badge hot">Popular</span>` : ""}<span class="badge">${PER_LONG[p.t]}</span></div>
     ${D.IMPACT[p.id] ? `<div class="impact-line">📈 ${bi(D.IMPACT[p.id])}</div>` : ""}
-    <div class="ctas"><a class="btn btn-mint" href="#levels">See levels & prices ↓</a><a class="btn btn-glass" href="${waLink(`Hi Launch7! I'm interested in: ${p.n}. Can you help?`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+    <div class="ctas"><a class="btn btn-mint" href="#levels">See levels & prices ↓</a><a class="btn btn-glass" href="${waLink(`Hi AzaUp! I'm interested in: ${p.n}. Can you help?`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
   </div>
   ${cube(p.ic)}
 </section>
@@ -214,7 +214,7 @@ D.PRODUCTS.forEach(p => {
 <section class="sec"><span class="eyebrow">How we deliver</span><h2>How it works</h2>${deliverSteps(p.time)}</section>
 ${inSol.length ? `<section class="sec"><span class="eyebrow">Part of these solutions</span><h2>Part of these solutions</h2><div class="cards">${inSol.slice(0, 6).map(s => solutionCard(s, base)).join("")}</div></section>` : ""}
 ${related.length ? `<section class="sec"><span class="eyebrow">Related services</span><h2>Related services</h2><div class="cards">${related.map(x => serviceCard(x, base)).join("")}</div></section>` : ""}`;
-  out(`services/${p.id}.html`, page({base, title:p.n, titleBn:D.BN[p.n], desc:`${p.d} From ${tk(p.tiers[0][1])}${PER[p.t]}. Done for you by Launch7 Digital.`, body}));
+  out(`services/${p.id}.html`, page({base, title:p.n, titleBn:D.BN[p.n], desc:`${p.d} From ${tk(p.tiers[0][1])}${PER[p.t]}. Done for you by AzaUp.`, body}));
 });
 
 // 6b. one page per category
@@ -244,7 +244,7 @@ ${CATS.map(c => { const info = D.CAT_INFO[c] || {ic:"", p:["",""]}, list = D.PRO
 D.SOLUTIONS.forEach(s => {
   const base = "../", t = totals(s.items), tl = timeline(s.items), emp = D.EMPATHY[s.id];
   const planJSON = esc(JSON.stringify(s.items.map(([id, ti]) => { const p = prod(id); return {key:`${id}:${ti}`, id, ic:p.ic, name:p.n, tier:p.tiers[ti][0], price:p.tiers[ti][1], t:p.t}; })));
-  const msg = [`Hi Launch7! I'm interested in the "${s.n[0]}" solution:`, ...s.items.map(([id, ti]) => `• ${prod(id).n} (${prod(id).tiers[ti][0]})`), `Estimate: ${[t.one ? tk(t.one) : "", t.mo ? tk(t.mo) + "/mo" : ""].filter(Boolean).join(" + ")}`].join("\n");
+  const msg = [`Hi AzaUp! I'm interested in the "${s.n[0]}" solution:`, ...s.items.map(([id, ti]) => `• ${prod(id).n} (${prod(id).tiers[ti][0]})`), `Estimate: ${[t.one ? tk(t.one) : "", t.mo ? tk(t.mo) + "/mo" : ""].filter(Boolean).join(" + ")}`].join("\n");
   const demo = D.PORTFOLIO.find(p => p.live === s.demo);
   const body = `${crumbs(base, [["All solutions", `${base}solutions/index.html`], [bi(s.n)]])}
 <section class="p-hero"><div>
@@ -255,7 +255,7 @@ D.SOLUTIONS.forEach(s => {
   <div class="impact-line">📈 ${bi(s.i)}</div>
   <div class="ctas"><button class="btn btn-mint" data-addplan="${planJSON}">Add the whole plan to cart →</button>${demo ? `<a class="btn btn-glass" href="${base}${demo.live}" target="_blank" rel="noopener">See a live demo ↗</a>` : ""}</div>
 </div>${cube(s.ic)}</section>
-<section class="sec"><span class="eyebrow">What the Launch7 team does</span><h2>What we build</h2>
+<section class="sec"><span class="eyebrow">What the AzaUp team does</span><h2>What we build</h2>
   <div class="plan-list">${s.items.map(([id, ti]) => { const p = prod(id); return `<a class="plan-row glass tilt reveal" href="${base}services/${id}.html"><div class="ic">${p.ic}</div><div><b>${esc(p.n)}</b> <span class="badge">${p.tiers[ti][0]}</span><small>${esc(p.tiers[ti][2])}</small></div><div class="pr">${priceEl(p.tiers[ti][1], PER[p.t])}</div></a>`; }).join("")}</div>
   <div class="total glass reveal"><div><small>Starting price</small><div class="amt">${t.one ? priceEl(t.one) : ""}${t.one && t.mo ? " + " : ""}${t.mo ? priceEl(t.mo, "/mo") : ""}</div><small>starting price · final quote after a free call</small></div>
   <div><small>Timeline</small><b style="font-size:18px">${bi(tl)}</b></div>
