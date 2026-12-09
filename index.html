@@ -39,7 +39,7 @@ function track(ev, p){ try{ if(window.fbq) fbq("track", ev, p || {}); if(window.
 <meta name="twitter:title" content="Shuru — Tell us what you need. We'll do the rest.">
 <meta name="twitter:image" content="https://azaworld.github.io/launch7-digital/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="og-image.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -148,7 +148,8 @@ section > .wrap{position:relative;z-index:1}
 header{position:fixed;top:14px;left:0;right:0;z-index:80;pointer-events:none}
 .nav{pointer-events:auto;max-width:1220px;margin:0 auto;width:calc(100% - 28px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 10px 0 18px;border-radius:18px;background:rgba(8,11,24,.62);border:1px solid var(--edge);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:19px}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 200deg,var(--brand),var(--accent),var(--pink),var(--brand));display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;box-shadow:0 0 22px -4px var(--brand)}
+.logo-mark svg,.av svg,.auth-logo svg,.logo span svg,.l svg{width:100%;height:100%;display:block}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(45deg,#6d5dfc,#19e3b1);display:grid;place-items:center;padding:3px;color:#fff;box-shadow:0 0 22px -4px var(--brand)}
 .nav-links{display:flex;gap:4px;font-size:14px;font-weight:500;color:#b9bfdc}
 .nav-links a{padding:8px 12px;border-radius:10px;transition:.2s;white-space:nowrap}
 .nav-links a:hover{color:#fff;background:var(--glass-2)}
@@ -849,7 +850,7 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
 <div class="offer-bar" id="offerBar"><span>🎁 <b>Free</b> <span>business audit + written plan in 24 hours. No payment needed.</span></span><a href="#top" id="offerGo">Get yours →</a><button data-offerclose aria-label="Close offer">✕</button></div>
 <header>
   <div class="nav">
-    <a href="#top" class="logo"><span class="logo-mark">S</span>Shuru</a>
+    <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 47 C24 53 40 53 42 45 C44 37 22 36 22 26 C22 18 32 15 40 17"/><path d="M36 10 L47 17 L38 26"/></svg></span>Shuru</a>
     <!--NAV--><nav class="nav-links mnav" id="navLinks" aria-label="Main">
       <div class="dd"><button class="dd-t" aria-expanded="false">Services</button><div class="dd-m mega"><div class="mcol"><a class="mcat" href="category/websites-and-stores.html">🛍️ Websites &amp; Stores</a><a href="services/shopify.html"><i>🛍️</i>Shopify Store</a><a href="services/woo.html"><i>🧺</i>WooCommerce Store</a><a href="services/bizsite.html"><i>🏢</i>Business Website</a><a href="services/landing.html"><i>🎯</i>Landing Page</a><a href="services/portfolio.html"><i>👤</i>Portfolio / Personal Brand</a><a href="services/webapp.html"><i>📅</i>Booking &amp; Web App</a></div><div class="mcol"><a class="mcat" href="category/marketing-and-ads.html">📢 Marketing &amp; Ads</a><a href="services/ads.html"><i>📢</i>Paid Ads Management</a><a href="services/seo.html"><i>🔍</i>SEO &amp; AI Search</a><a href="services/social.html"><i>📱</i>Social Media Management</a><a href="services/reels.html"><i>🎬</i>Reels &amp; Short Video</a><a href="services/creative.html"><i>📸</i>Photo, Video &amp; UGC</a><a href="services/msg.html"><i>✉️</i>Email, SMS &amp; WhatsApp Marketing</a></div><div class="mcol"><a class="mcat" href="category/apps-and-ai.html">🤖 Apps &amp; AI</a><a href="services/protect.html"><i>🛡️</i>Order Protection Kit</a><a href="services/ai.html"><i>🤖</i>Bangla AI Sales Agent</a><a href="services/app.html"><i>📲</i>Mobile App (Android &amp; iOS)</a><a href="services/crm.html"><i>🗂️</i>Custom CRM / ERP / POS</a><a href="services/auto.html"><i>⚙️</i>Automation &amp; Integrations</a></div><div class="mcol"><a class="mcat" href="category/brand-and-setup.html">🎨 Brand &amp; Setup</a><a href="services/brand.html"><i>🎨</i>Logo &amp; Brand Identity</a><a href="services/host.html"><i>🌐</i>Domain, Hosting &amp; Email</a><a href="services/track.html"><i>📊</i>Tracking &amp; Business Manager</a><a href="services/care.html"><i>🛟</i>Website Care</a></div><div class="mcol"><a class="mcat" href="category/consulting-and-studio.html">🎙️ Consulting &amp; Studio</a><a href="services/idea.html"><i>💡</i>Idea to Launch (Done-for-you)</a><a href="services/consult.html"><i>🧭</i>Business &amp; Growth Consultancy</a><a href="services/podcast.html"><i>🎙️</i>Podcast &amp; Video Studio</a><a href="services/video.html"><i>🎥</i>Brand Video &amp; Ad Film</a></div><a class="mall" href="services/index.html">All services →</a></div></div>
       <div class="dd"><button class="dd-t" aria-expanded="false">Solutions</button><div class="dd-m mega two"><div class="mcol"><span class="mh">By industry</span><a href="solutions/hospital.html"><i>🏥</i><span data-bn="হাসপাতাল ও ক্লিনিক">Hospital &amp; Clinic</span></a><a href="solutions/doctor.html"><i>🩺</i><span data-bn="ডাক্তার ও পার্সোনাল ব্র্যান্ড">Doctor &amp; Personal Brand</span></a><a href="solutions/portfolio.html"><i>🧑‍🎨</i><span data-bn="পার্সোনাল ও পোর্টফোলিও">Personal &amp; Portfolio</span></a><a href="solutions/pharmacy.html"><i>💊</i><span data-bn="ফার্মেসি">Pharmacy</span></a><a href="solutions/restaurant.html"><i>🍔</i><span data-bn="রেস্টুরেন্ট ও খাবার">Restaurant &amp; Food</span></a><a href="solutions/shop.html"><i>🛍️</i><span data-bn="অনলাইন শপ ও এফ-কমার্স">Online Shop &amp; F-commerce</span></a><a href="solutions/realestate.html"><i>🏠</i><span data-bn="রিয়েল এস্টেট">Real Estate</span></a><a href="solutions/education.html"><i>🎓</i><span data-bn="শিক্ষা ও কোচিং">Education &amp; Coaching</span></a><a href="solutions/enterprise.html"><i>🏢</i><span data-bn="কোম্পানি ও এন্টারপ্রাইজ">Company &amp; Enterprise</span></a></div><div class="mcol"><span class="mh">By goal</span><a href="solutions/idea.html"><i>💡</i><span data-bn="শুধু আইডিয়া থেকে শুরু">Start from just an idea</span></a><a href="solutions/sales.html"><i>📈</i><span data-bn="বিক্রি বাড়ান">Get more sales</span></a><a href="solutions/stopfake.html"><i>🛡️</i><span data-bn="ফেক অর্ডার ও রিটার্ন বন্ধ করুন">Stop fake orders &amp; returns</span></a><a href="solutions/aiauto.html"><i>🤖</i><span data-bn="AI দিয়ে সময় বাঁচান">Save time with AI</span></a><a href="solutions/software.html"><i>📲</i><span data-bn="অ্যাপ বা সফটওয়্যার বানান">Build an app or software</span></a><a href="solutions/brandup.html"><i>🎬</i><span data-bn="ব্র্যান্ড, কনটেন্ট ও ভিডিও">Build brand, content &amp; video</span></a><a href="solutions/bizweb.html"><i>🌐</i><span data-bn="প্রফেশনাল ওয়েবসাইট নিন">Get a professional website</span></a><a href="solutions/advice.html"><i>🧭</i><span data-bn="বিশেষজ্ঞ পরামর্শ নিন">Get expert advice</span></a></div><a class="mall" href="solutions/index.html">All solutions →</a></div></div>
@@ -1256,7 +1257,7 @@ html[lang=bn] .lead,html[lang=bn] p{line-height:1.75}
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <a href="#top" class="logo"><span class="logo-mark">S</span>Shuru</a>
+        <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 47 C24 53 40 53 42 45 C44 37 22 36 22 26 C22 18 32 15 40 17"/><path d="M36 10 L47 17 L38 26"/></svg></span>Shuru</a>
         <p style="margin-top:14px;max-width:320px">The done-for-you growth team that sells websites, marketing, apps and AI like products.</p>
         <div class="pay-logos"><span>bKash</span><span>Nagad</span><span>Bank</span><span>Visa / Mastercard</span></div>
       </div>
@@ -2108,7 +2109,7 @@ function waLink(){
 function addMsg(role, html){
   const m = document.createElement("div");
   m.className = "msg " + role;
-  m.innerHTML = role === "u" ? html : `<div class="av">S</div><div class="bd">${html}</div>`;
+  m.innerHTML = role === "u" ? html : `<div class="av"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 47 C24 53 40 53 42 45 C44 37 22 36 22 26 C22 18 32 15 40 17"/><path d="M36 10 L47 17 L38 26"/></svg></div><div class="bd">${html}</div>`;
   $("#wsMsgs").appendChild(m);
   $("#wsMsgs").scrollTop = $("#wsMsgs").scrollHeight;
   return m;

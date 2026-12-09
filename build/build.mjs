@@ -124,7 +124,7 @@ function page({base, title, titleBn, desc, body}){
 </head>
 <body data-home="${base}index.html"${titleBn ? ` data-title-bn="${esc(titleBn)} — Shuru"` : ""}>
 <header><div class="nav">
-  <a class="logo" href="${base}index.html"><span class="logo-mark">S</span>Shuru</a>
+  <a class="logo" href="${base}index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 47 C24 53 40 53 42 45 C44 37 22 36 22 26 C22 18 32 15 40 17"/><path d="M36 10 L47 17 L38 26"/></svg></span>Shuru</a>
   ${NAV(base, false)}
   <div class="nav-r">
     <div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="bn">বাং</button></div>
