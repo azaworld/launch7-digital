@@ -335,6 +335,33 @@ header{position:fixed;top:14px;left:0;right:0;z-index:80;pointer-events:none}
 .pf-res{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(var(--accent-rgb),.12);color:var(--accent);font-size:13px;font-weight:700}
 .pf-links{display:flex;gap:16px;margin-top:16px;font-size:14px;font-weight:700}
 .pf-links a{color:var(--brand-2)}
+.pf-links button{all:unset;cursor:pointer;color:var(--accent)}
+.pf-links button:hover,.pf-links a:hover{text-decoration:underline}
+.pf-shot{cursor:zoom-in}
+.pf-eye{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) scale(.9);z-index:2;opacity:0;transition:.25s;background:rgba(5,7,15,.85);border:1px solid var(--edge-2);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;pointer-events:none}
+.pf-shot:hover .pf-eye,.pf-shot:focus-visible .pf-eye{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(hover:none){.pf-eye{opacity:1;transform:translate(-50%,-50%) scale(1);top:auto;bottom:14px;font-size:12px;padding:7px 12px}}
+.pv{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,5,12,.82);backdrop-filter:blur(8px)}
+.pv.on{display:flex}
+.pv-win{width:min(1280px,100%);height:min(860px,100%);display:flex;flex-direction:column;background:#0d1222;border:1px solid var(--edge-2);border-radius:16px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.pv-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--edge-2);flex:none}
+.pv-dots{display:flex;gap:6px}.pv-dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.pv-dots i:nth-child(2){background:#febc2e}.pv-dots i:nth-child(3){background:#28c840}
+.pv-url{flex:1;min-width:0;background:rgba(255,255,255,.06);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-url b{color:#fff;font-weight:600}
+.pv-dev{display:flex;background:rgba(255,255,255,.06);border-radius:8px;padding:3px}
+.pv-dev button{all:unset;cursor:pointer;padding:5px 10px;border-radius:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.pv-dev button.on{background:rgba(255,255,255,.14);color:#fff}
+.pv-open{font-size:13px;font-weight:700;color:var(--brand-2);white-space:nowrap}
+.pv-x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;font-size:20px;color:#fff;background:rgba(255,255,255,.06)}
+.pv-x:hover{background:rgba(255,255,255,.14)}
+.pv-body{flex:1;position:relative;overflow:auto;background:#fff;display:flex;justify-content:center}
+.pv-body iframe{border:0;width:100%;height:100%;background:#fff;transition:width .3s}
+.pv-body.mob{background:#1a2036;padding:18px 0}
+.pv-body.mob iframe{width:390px;max-width:100%;border-radius:22px;box-shadow:0 0 0 8px #000}
+.pv-body img{width:100%;height:auto;display:block;align-self:flex-start}
+.pv-note{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(5,7,15,.88);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.pv-load{position:absolute;inset:0;display:grid;place-items:center;color:#556;font-weight:600;font-size:14px;pointer-events:none}
+@media(max-width:640px){.pv{padding:0}.pv-win{height:100%;border-radius:0}.pv-dots,.pv-dev{display:none}}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;perspective:1200px;position:relative}
@@ -1814,16 +1841,16 @@ const PORTFOLIO = [
   {cat:"Personal brands",n:"Audrika Eshna Purbasha",d:"Personal brand site for an advocate, researcher and writer working for gender justice and youth in Bangladesh.",tags:["Personal brand","Speaker bio","Bangla + English"],c1:"#7a1f5c",c2:"#2a0b25",img:"assets/work/audrika.jpg",result:"",live:"https://audrika-eshna-purbasha.vercel.app/",demo:false},
   {cat:"Personal brands",n:"Sharif Md. Abid",d:"Leadership profile for the MD & CEO of Guide Doctors Chamber, a healthcare and B2B leader with 21 years of experience.",tags:["Executive profile","Healthcare","Animated"],c1:"#4f46e5",c2:"#0b1026",img:"assets/work/sharif.jpg",result:"",live:"https://www.sharif-abid.xyz/",demo:false},
   {cat:"Personal brands",n:"Timothy Munro Roberts",d:"Executive profile for a technology founder, enterprise architect and AI platform designer.",tags:["Executive profile","Portfolio","Animated"],c1:"#7c3aed",c2:"#0b1026",img:"assets/work/timothy.jpg",result:"",live:"https://timothymunroroberts.com/",demo:false},
-  {cat:"Business & e-commerce",n:"Platformz",d:"Company website for a custom software, integrations and automation firm, with an interactive 3D story and project requests.",tags:["Company site","3D","Lead capture"],c1:"#2563eb",c2:"#0f172a",img:"assets/work/platformz.jpg",result:"",live:"https://platformz.ai/",demo:false},
-  {cat:"Business & e-commerce",n:"FUR4 deShedding Tool",d:"Product store for a pet deshedding tool, with order tracking, a help centre and multi-currency checkout.",tags:["E-commerce","Product launch","Multi-currency"],c1:"#0ea5e9",c2:"#f97316",img:"assets/work/fur4.jpg",result:"",live:"https://fur4.com/",demo:false},
-  {cat:"Business & e-commerce",n:"Lora Lee Roberts Watercolors",d:"Online shop for an artist's original watercolour prints, with catalogue, cart and checkout.",tags:["Online shop","Art","Catalogue"],c1:"#b91c1c",c2:"#3f0d0d",img:"assets/work/lorawatercolor.jpg",result:"",live:"https://lorawatercolor.com/",demo:false},
+  {cat:"Business & e-commerce",n:"Platformz",d:"Company website for a custom software, integrations and automation firm, with an interactive 3D story and project requests.",tags:["Company site","3D","Lead capture"],c1:"#2563eb",c2:"#0f172a",img:"assets/work/platformz.jpg",result:"",live:"https://platformz.ai/",demo:false,full:"assets/work/full/platformz.jpg"},
+  {cat:"Business & e-commerce",n:"FUR4 deShedding Tool",d:"Product store for a pet deshedding tool, with order tracking, a help centre and multi-currency checkout.",tags:["E-commerce","Product launch","Multi-currency"],c1:"#0ea5e9",c2:"#f97316",img:"assets/work/fur4.jpg",result:"",live:"https://fur4.com/",demo:false,full:"assets/work/full/fur4.jpg"},
+  {cat:"Business & e-commerce",n:"Lora Lee Roberts Watercolors",d:"Online shop for an artist's original watercolour prints, with catalogue, cart and checkout.",tags:["Online shop","Art","Catalogue"],c1:"#b91c1c",c2:"#3f0d0d",img:"assets/work/lorawatercolor.jpg",result:"",live:"https://lorawatercolor.com/",demo:false,full:"assets/work/full/lorawatercolor.jpg"},
   {cat:"Media & blogs",n:"AZA XECUTION Podcast",d:"Podcast website with an episode library, guest applications, sponsors and Bangla + English content.",tags:["Podcast","Episodes","Bangla + English"],c1:"#ef4444",c2:"#111111",img:"assets/work/azapodcast.jpg",result:"",live:"https://azapodcast.com/",demo:false},
-  {cat:"Media & blogs",n:"Single Pane of Glass",d:"Technical publication about dashboards, control towers and operational decision systems.",tags:["Publication","Newsletter","Long-form"],c1:"#06b6d4",c2:"#0b1026",img:"assets/work/singlepane.jpg",result:"",live:"https://singlepaneofglass.blog/",demo:false},
-  {cat:"Media & blogs",n:"Operational Visibility",d:"Publication about commerce architecture, supply chains, fulfilment, observability and operational AI.",tags:["Publication","Newsletter","Long-form"],c1:"#15803d",c2:"#0b2a17",img:"assets/work/opvis.jpg",result:"",live:"https://operationalvisibility.blog/",demo:false},
+  {cat:"Media & blogs",n:"Single Pane of Glass",d:"Technical publication about dashboards, control towers and operational decision systems.",tags:["Publication","Newsletter","Long-form"],c1:"#06b6d4",c2:"#0b1026",img:"assets/work/singlepane.jpg",result:"",live:"https://singlepaneofglass.blog/",demo:false,full:"assets/work/full/singlepane.jpg"},
+  {cat:"Media & blogs",n:"Operational Visibility",d:"Publication about commerce architecture, supply chains, fulfilment, observability and operational AI.",tags:["Publication","Newsletter","Long-form"],c1:"#15803d",c2:"#0b2a17",img:"assets/work/opvis.jpg",result:"",live:"https://operationalvisibility.blog/",demo:false,full:"assets/work/full/opvis.jpg"},
   {cat:"Family legacy & art",n:"Lora Lee Roberts",d:"Family-curated biography of a St. Louis watercolour artist and entrepreneur, with her art, poems and timeline.",tags:["Biography","Archive","Gallery"],c1:"#9f1239",c2:"#3b0a1a",img:"assets/work/loralee.jpg",result:"",live:"https://loraleeroberts.com/",demo:false},
-  {cat:"Family legacy & art",n:"Monty Roberts life archive",d:"Digital life archive of a marketing executive and motorsports pioneer: biography, NASCAR history, family and timeline.",tags:["Life archive","Biography","Timeline"],c1:"#b45309",c2:"#3b1d06",img:"assets/work/monty.jpg",result:"",live:"https://montyroberts.life/",demo:false},
-  {cat:"Family legacy & art",n:"Peter Munro Roberts",d:"Memorial and business-history archive of a telecom entrepreneur and early broadband pioneer.",tags:["Memorial","Business history","Timeline"],c1:"#1e40af",c2:"#0b1a3b",img:"assets/work/peter.jpg",result:"",live:"https://petermunroroberts.com/",demo:false},
-  {cat:"Family legacy & art",n:"Gary Roberts",d:"Life story of a U.S. Air Force veteran, geospatial professional and award-winning photographer, with his photography.",tags:["Biography","Photography","Legacy"],c1:"#166534",c2:"#0b2a17",img:"assets/work/gary.jpg",result:"",live:"https://garyroberts.me/",demo:false},
+  {cat:"Family legacy & art",n:"Monty Roberts life archive",d:"Digital life archive of a marketing executive and motorsports pioneer: biography, NASCAR history, family and timeline.",tags:["Life archive","Biography","Timeline"],c1:"#b45309",c2:"#3b1d06",img:"assets/work/monty.jpg",result:"",live:"https://montyroberts.life/",demo:false,full:"assets/work/full/monty.jpg"},
+  {cat:"Family legacy & art",n:"Peter Munro Roberts",d:"Memorial and business-history archive of a telecom entrepreneur and early broadband pioneer.",tags:["Memorial","Business history","Timeline"],c1:"#1e40af",c2:"#0b1a3b",img:"assets/work/peter.jpg",result:"",live:"https://petermunroroberts.com/",demo:false,full:"assets/work/full/peter.jpg"},
+  {cat:"Family legacy & art",n:"Gary Roberts",d:"Life story of a U.S. Air Force veteran, geospatial professional and award-winning photographer, with his photography.",tags:["Biography","Photography","Legacy"],c1:"#166534",c2:"#0b2a17",img:"assets/work/gary.jpg",result:"",live:"https://garyroberts.me/",demo:false,full:"assets/work/full/gary.jpg"},
   /* Working demos (fictional businesses) in /samples */
   {cat:"Healthcare",n:"Hospital website",d:"Departments, doctor search, online appointment booking and 24/7 emergency info.",tags:["Website","Booking","Doctor search"],c1:"#0b6bcb",c2:"#08356a",h:"Trusted care, 24 hours a day",s:"Book appointment · Find a doctor",img:"",result:"",live:"samples/hospital.html",demo:true},
   {cat:"Healthcare",n:"Doctor profile",d:"Personal doctor website with chambers, fees, treatments and serial booking by time slot.",tags:["Profile","Serial booking","Online consult"],c1:"#0e7c86",c2:"#0a3f57",h:"Consultant Cardiologist",s:"Book serial · 2 chambers",img:"",result:"",live:"samples/doctor.html",demo:true},
@@ -2224,17 +2251,47 @@ function renderPortfolio(){
   $("#pfGrid").innerHTML = PORTFOLIO.filter(p => pfActive==="All" || p.cat===pfActive).map(p => {
     const shot = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`
       : `<div class="mock ${p.app?'app':''}"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-hero" style="background:linear-gradient(135deg,${p.c1},${p.c2})">${esc(p.h)}<small>${esc(p.s)}</small></div><div class="mock-row"><span></span><span></span>${p.app?'':'<span></span>'}</div></div></div>`;
-    const tag = p.live ? "a" : "div", attrs = p.live ? ` href="${esc(p.live)}" target="_blank" rel="noopener"` : "";
+    const tag = p.live ? "a" : "div", attrs = p.live ? ` href="${esc(p.live)}" target="_blank" rel="noopener" data-pv="${PORTFOLIO.indexOf(p)}"` : "";
     return `<article class="pf glass tilt">
-      <${tag} class="pf-shot"${attrs} style="display:block;background:radial-gradient(circle at 30% 0%,${p.c1}55,transparent 70%),radial-gradient(circle at 100% 100%,${p.c2}55,transparent 70%)">${shot}<span class="pf-label">${p.demo?'▶ Live demo':'✓ Built by Launch7'}</span></${tag}>
+      <${tag} class="pf-shot"${attrs} style="display:block;background:radial-gradient(circle at 30% 0%,${p.c1}55,transparent 70%),radial-gradient(circle at 100% 100%,${p.c2}55,transparent 70%)">${shot}<span class="pf-label">${p.demo?'▶ Live demo':'✓ Built by Launch7'}</span>${p.live?'<span class="pf-eye">👁 Preview</span>':''}</${tag}>
       <div class="pf-body"><span class="pf-cat">${esc(p.cat)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
         <div class="pf-tags">${p.tags.map(t => `<span class="badge">${esc(t)}</span>`).join("")}</div>
         ${p.result?`<div class="pf-res">📈 ${esc(p.result)}</div>`:''}
-        <div class="pf-links">${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">${p.demo?'Try the live demo ↗':'View live ↗'}</a>`:''}<a href="#shop">Get one like this →</a></div>
+        <div class="pf-links">${p.live?`<button type="button" data-pv="${PORTFOLIO.indexOf(p)}">👁 Preview</button>`:''}${p.live?`<a href="${esc(p.live)}" target="_blank" rel="noopener">${p.demo?'Try the live demo ↗':'View live ↗'}</a>`:''}<a href="#shop">Get one like this →</a></div>
       </div></article>`;
   }).join("");
   bindTilt($("#pfGrid"));
 }
+
+/* PREVIEW: opens a site inside the page. Sites that block embedding (p.full) show a full-page screenshot. */
+let pvLastFocus = null;
+function openPreview(p){
+  pvLastFocus = document.activeElement;
+  const url = new URL(p.live, location.href), host = url.protocol==="file:" ? p.n : url.host + url.pathname.replace(/\/$/,"");
+  $("#pvUrl").innerHTML = `🔒 <b>${esc(host)}</b>`;
+  $("#pvOpen").href = p.live;
+  $("#pvDev").style.visibility = p.full ? "hidden" : "visible";
+  $$("#pvDev button").forEach(b => b.classList.toggle("on", b.dataset.dev==="d"));
+  const body = $("#pvBody"); body.classList.remove("mob"); body.scrollTop = 0;
+  body.innerHTML = p.full
+    ? `<img src="${esc(p.full)}" alt="Full page of ${esc(p.n)}"><span class="pv-note">↕ Scroll to see the whole page · Open site ↗ to click around</span>`
+    : `<div class="pv-load">Loading ${esc(p.n)}…</div><iframe src="${esc(p.live)}" title="${esc(p.n)}" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  const f = body.querySelector("iframe"); if (f) f.onload = () => body.querySelector(".pv-load")?.remove();
+  const n = body.querySelector(".pv-note"); if (n) setTimeout(() => n.remove(), 4000);
+  $("#pv").classList.add("on"); document.documentElement.style.overflow = "hidden"; $("#pvX").focus();
+}
+function closePreview(){
+  $("#pv").classList.remove("on"); $("#pvBody").innerHTML = ""; document.documentElement.style.overflow = "";
+  pvLastFocus?.focus?.();
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-pv]");
+  if (t && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openPreview(PORTFOLIO[+t.dataset.pv]); return; }
+  const d = e.target.closest("#pvDev button");
+  if (d) { $$("#pvDev button").forEach(b => b.classList.toggle("on", b===d)); $("#pvBody").classList.toggle("mob", d.dataset.dev==="m"); return; }
+  if (e.target.id==="pvX" || e.target.id==="pv") closePreview();
+});
+document.addEventListener("keydown", e => { if (e.key==="Escape" && $("#pv").classList.contains("on")) closePreview(); });
 
 /* =====================================================
    CART
@@ -2680,5 +2737,13 @@ if(lang !== "en") setLang(lang);
 
 if(document.readyState === "complete") initScene(); else addEventListener("load", initScene);
 </script>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Website preview">
+  <div class="pv-win">
+    <div class="pv-bar"><span class="pv-dots"><i></i><i></i><i></i></span><span class="pv-url" id="pvUrl"></span>
+      <span class="pv-dev" id="pvDev"><button data-dev="d" class="on">🖥 Desktop</button><button data-dev="m">📱 Mobile</button></span>
+      <a class="pv-open" id="pvOpen" target="_blank" rel="noopener">Open site ↗</a><button class="pv-x" id="pvX" aria-label="Close preview">×</button></div>
+    <div class="pv-body" id="pvBody"></div>
+  </div>
+</div>
 </body>
 </html>
