@@ -31,7 +31,7 @@ const dataEnd = html.lastIndexOf("/* =====", html.indexOf("STATE & HELPERS"));
 const dataSrc = html.slice(dataStart, dataEnd);
 const empSrc = between(html, "const EMPATHY = {", "\n};");
 const ctx = {};
-vm.runInNewContext(`${bnSrc}\n${dataSrc}\n${empSrc}\nthis.D = {BN, WHATSAPP, EMAIL, USD_RATE, PRODUCTS, IMPACT, CAT_INFO, SOLUTIONS, BUNDLES, PORTFOLIO, EMPATHY};`, ctx);
+vm.runInNewContext(`${bnSrc}\n${dataSrc}\n${empSrc}\nthis.D = {BN, WHATSAPP, EMAIL, socialLinks, USD_RATE, PRODUCTS, IMPACT, CAT_INFO, SOLUTIONS, BUNDLES, PORTFOLIO, EMPATHY};`, ctx);
 const D = ctx.D;
 const trackSrc = (() => { const a = html.indexOf("/* ===== MARKETING TRACKING"); const b = html.indexOf("</script>", a); return a > 0 ? html.slice(a, b) : ""; })();
 
@@ -149,7 +149,7 @@ ${body}
 </section>
 </div></main>
 <footer><div class="wrap row">
-  <span>© <span id="yr"></span> Shuru. All rights reserved.</span>
+  <div><span>© <span id="yr"></span> Shuru. All rights reserved.</span><div class="socials">${D.socialLinks()}</div></div>
   <nav><a href="${base}index.html">Home</a><a href="${base}services/index.html">All services</a><a href="${base}solutions/index.html">All solutions</a><a href="${base}privacy.html">Privacy</a><a href="${base}terms.html">Terms</a><a href="${base}refund.html">Refund policy</a></nav>
 </div></footer>
 <div class="m-cta"><a class="btn btn-glass" href="https://wa.me/${D.WHATSAPP}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn btn-mint" href="${base}index.html#top">✨ Ask the advisor</a></div>
