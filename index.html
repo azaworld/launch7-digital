@@ -852,6 +852,38 @@ footer{border-top:1px solid rgba(242,84,27,.35);background-image:radial-gradient
 .socials a{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--glass-2);border:1px solid var(--edge);color:#fff;transition:transform .2s,background .2s,border-color .2s}
 .socials a:hover{background:#F2541B;border-color:#F2541B;color:#fff;transform:translateY(-2px)}
 .socials svg{width:18px;height:18px;display:block}
+
+/* ===== Hooks: attention animations ===== */
+@keyframes blink{50%{opacity:0}}
+@keyframes ping{0%{transform:scale(1);opacity:.75}80%,100%{transform:scale(2.6);opacity:0}}
+@keyframes shine{0%,65%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+@keyframes nudge{0%,86%,100%{transform:none}89%{transform:rotate(-12deg) scale(1.1)}92%{transform:rotate(12deg) scale(1.1)}95%{transform:rotate(-6deg)}}
+@keyframes tipin{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes glowsun{0%,100%{box-shadow:0 0 0 0 rgba(242,84,27,.6)}60%{box-shadow:0 0 0 10px rgba(242,84,27,0)}}
+@keyframes glowmint{0%,100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.55)}60%{box-shadow:0 0 0 10px rgba(var(--accent-rgb),0)}}
+@keyframes hookin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.live-dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#22e07a;flex:none}
+.live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+.live-dot.sun{background:#ff7a2e}.live-dot.white{background:#fff}
+.hooks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:16px auto 0}
+.hooks.l{justify-content:flex-start;margin:18px 0 16px}
+.hooks span{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid var(--edge-2);opacity:0;animation:hookin .5s ease forwards}
+.hooks span:nth-child(1){animation-delay:.6s}.hooks span:nth-child(2){animation-delay:.8s}.hooks span:nth-child(3){animation-delay:1s}
+.hooks span:nth-child(2) .live-dot::after{animation-delay:.5s}.hooks span:nth-child(3) .live-dot::after{animation-delay:1s}
+.rot::after{content:"";display:inline-block;width:2px;height:.95em;margin-left:3px;background:currentColor;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.btn-primary.btn-sm{position:relative;overflow:hidden;animation:glowsun 2.4s ease-out infinite}
+.btn-primary.btn-sm::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 3.6s ease-in-out infinite;pointer-events:none}
+.wa{position:fixed}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:ping 2.2s cubic-bezier(0,0,.2,1) infinite;z-index:-1}
+.wa svg{animation:nudge 6s ease-in-out infinite}
+.wa-tip{position:fixed;left:88px;bottom:30px;z-index:70;display:none;align-items:center;gap:8px;padding:10px 34px 10px 14px;border-radius:16px 16px 16px 4px;background:#fff;color:#0b1020;font-size:14px;font-weight:700;box-shadow:0 14px 34px -8px rgba(0,0,0,.55)}
+.wa-tip.on{display:flex;animation:tipin .45s ease}
+.wa-tip a{color:inherit}
+.wa-tip button{position:absolute;right:8px;top:6px;border:0;background:none;font-size:15px;line-height:1;cursor:pointer;color:#7a8199}
+.badge.hot,.ribbon{animation:glowmint 2.6s ease-out infinite}
+.m-cta .btn-mint{animation:glowmint 2.4s ease-out infinite}
+@media(max-width:760px){.wa-tip{display:none!important}.hooks span{font-size:12px;padding:5px 11px}}
+@media(prefers-reduced-motion:reduce){.live-dot::after,.rot::after,.btn-primary.btn-sm,.btn-primary.btn-sm::after,.wa::before,.wa svg,.badge.hot,.ribbon,.m-cta .btn-mint,.wa-tip.on{animation:none}.hooks span{animation:none;opacity:1}}
 </style>
 <link rel="stylesheet" href="assets/shared.css">
 </head>
@@ -861,7 +893,7 @@ footer{border-top:1px solid rgba(242,84,27,.35);background-image:radial-gradient
 <div class="cursor" id="cursor"></div>
 
 <!-- ===== HEADER ===== -->
-<div class="offer-bar" id="offerBar"><span>🎁 <b>Free</b> <span>business audit + written plan in 24 hours. No payment needed.</span></span><a href="#top" id="offerGo">Get yours →</a><button data-offerclose aria-label="Close offer">✕</button></div>
+<div class="offer-bar" id="offerBar"><span><i class="live-dot white" style="margin-right:8px"></i>🎁 <b>Free</b> <span>business audit + written plan in 24 hours. No payment needed.</span></span><a href="#top" id="offerGo">Get yours →</a><button data-offerclose aria-label="Close offer">✕</button></div>
 <header>
   <div class="nav">
     <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 47 C24 53 40 53 42 45 C44 37 22 36 22 26 C22 18 32 15 40 17"/><path d="M36 10 L47 17 L38 26"/></svg></span>Shuru</a>
@@ -908,6 +940,7 @@ footer{border-top:1px solid rgba(242,84,27,.35);background-image:radial-gradient
         <span class="line"><span>We'll do <span class="grad">the rest.</span></span></span>
       </h1>
       <p class="sub">Tell us what you need or what's going wrong, in Bangla or English. We'll show you the right solution, the price and the time. You order, and our team does all the work.</p>
+      <div class="hooks"><span><i class="live-dot"></i>Live in 1–7 days</span><span><i class="live-dot sun"></i>Free audit in 24 hours</span><span><i class="live-dot"></i>Pay just 50% to start</span></div>
       <form class="prompt" id="plForm" autocomplete="off">
         <textarea id="plIn" rows="2" aria-label="Describe your problem or idea" placeholder="e.g. My Facebook page gets likes but no sales"></textarea>
         <div class="pr-bar">
@@ -1284,6 +1317,7 @@ footer{border-top:1px solid rgba(242,84,27,.35);background-image:radial-gradient
   </div>
 </footer>
 
+<div class="wa-tip" id="waTip" role="status"><a href="https://wa.me/8801580497264" target="_blank" rel="noopener">👋 <span>Questions? Ask us on WhatsApp</span></a><button type="button" aria-label="Close">✕</button></div>
 <a class="wa" href="https://wa.me/8801580497264" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.200 1.2-4-.3-.4c-1.1-1.700-1.7-3.600-1.7-5.600C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.200 1.100-1.200 2.800s1.200 3.200 1.400 3.500c.2.2 2.400 3.600 5.700 5 .8.3 1.400.5 1.900.7.8.3 1.500.2 2.100.1.6-.1 1.900-.8 2.200-1.500.3-.7.3-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
 <!-- ===== CART DRAWER ===== -->
@@ -1311,6 +1345,9 @@ footer{border-top:1px solid rgba(242,84,27,.35);background-image:radial-gradient
    English text you add later, add a new "English": "বাংলা" line.
    ===================================================== */
 const BN = {
+  "No hidden fees":"কোনো লুকানো খরচ নেই","Free audit in 24 hours":"২৪ ঘণ্টায় ফ্রি অডিট","Pay just 50% to start":"শুরুতে মাত্র ৫০%","Questions? Ask us on WhatsApp":"প্রশ্ন আছে? WhatsApp-এ জিজ্ঞেস করুন",
+  // brand-polish additions
+  "Sell 24/7 without replying to every inbox message":"প্রতিটা ইনবক্সে উত্তর না দিয়েই ২৪/৭ বিক্রি","Your own store with no monthly platform fee":"নিজের স্টোর, প্ল্যাটফর্মের কোনো মাসিক ফি ছাড়া","Turn ad clicks into orders and leads":"অ্যাডের প্রতিটা ক্লিককে অর্ডার আর লিডে বদলান","Win clients who search your name":"আপনার নাম যারা সার্চ করে, তাদের ক্লায়েন্ট বানান","Bookings and sign-ups run without phone calls":"ফোন কল ছাড়াই বুকিং আর রেজিস্ট্রেশন চলে","Look trusted when customers Google you":"কাস্টমার Google-এ খুঁজলেই আপনাকে বিশ্বস্ত দেখাবে","From idea to a running business in weeks":"কয়েক সপ্তাহেই আইডিয়া থেকে চালু ব্যবসা","Become the known expert in your field":"নিজের ক্ষেত্রে পরিচিত বিশেষজ্ঞ হয়ে উঠুন","A story people remember and share":"এমন গল্প, যা মানুষ মনে রাখে আর শেয়ার করে","More orders every week, tracked to the taka":"প্রতি সপ্তাহে বেশি অর্ডার, টাকা ধরে হিসাব","Free customers from Google and AI search":"Google আর AI সার্চ থেকে বিনা খরচে কাস্টমার","An active page that builds trust daily":"সক্রিয় পেজ, যা প্রতিদিন আস্থা বাড়ায়","Reach thousands of new people every month":"প্রতি মাসে হাজারো নতুন মানুষের কাছে পৌঁছান","Photos that make people want to buy":"এমন ছবি, যা দেখলেই কিনতে ইচ্ছে করে","Win back customers who almost bought":"প্রায় কিনে ফেলা কাস্টমারদের ফিরিয়ে আনুন","Fewer fake orders and COD returns":"ফেক অর্ডার আর COD রিটার্ন কমে যায়","Never miss a message, even at 2 AM":"রাত ২টাতেও কোনো মেসেজ মিস হবে না","Your brand on every customer's phone":"প্রতিটি কাস্টমারের ফোনে আপনার ব্র্যান্ড","Everything in one place, no lost orders":"সব এক জায়গায়, একটা অর্ডারও হারাবে না","Hours of manual work done automatically":"ঘণ্টার পর ঘণ্টার হাতের কাজ নিজে নিজেই হয়","Look professional everywhere you appear":"যেখানেই থাকুন, প্রফেশনাল দেখাবে","A fast, safe site that stays online":"দ্রুত, নিরাপদ সাইট, সবসময় অনলাইন","Know exactly which ad brings sales":"ঠিক কোন অ্যাড থেকে বিক্রি আসছে, জানুন","No broken site, no security worries":"সাইট নষ্ট হওয়া বা হ্যাকের কোনো দুশ্চিন্তা নেই","A clear plan instead of guesswork":"আন্দাজ নয়, পরিষ্কার পরিকল্পনা","Same day":"একই দিনে","Same week":"একই সপ্তাহে","Per shoot":"প্রতি শুটে","Per episode":"প্রতি এপিসোডে","Monthly":"মাসিক","Personal brands":"পার্সোনাল ব্র্যান্ড","Business & e-commerce":"ব্যবসা ও ই-কমার্স","Media & blogs":"মিডিয়া ও ব্লগ","Family legacy & art":"পারিবারিক ঐতিহ্য ও শিল্প","Personal brand":"পার্সোনাল ব্র্যান্ড","Portfolio":"পোর্টফোলিও","Animated":"অ্যানিমেটেড","Speaker bio":"বক্তার পরিচিতি","Bangla + English":"বাংলা + ইংরেজি","Executive profile":"এক্সিকিউটিভ প্রোফাইল","Gamified":"গেমের মতো মজার","Company site":"কোম্পানি সাইট","Lead capture":"লিড সংগ্রহ","Product launch":"প্রোডাক্ট লঞ্চ","Multi-currency":"মাল্টি-কারেন্সি","Online shop":"অনলাইন শপ","Art":"শিল্পকলা","Catalogue":"ক্যাটালগ","Podcast":"পডকাস্ট","Episodes":"এপিসোড","Publication":"প্রকাশনা","Newsletter":"নিউজলেটার","Long-form":"বিস্তারিত লেখা","Biography":"জীবনী","Archive":"আর্কাইভ","Gallery":"গ্যালারি","Life archive":"জীবন আর্কাইভ","Memorial":"স্মৃতিকথা","Business history":"ব্যবসার ইতিহাস","Photography":"ফটোগ্রাফি","Legacy":"উত্তরাধিকার","Monty Roberts life archive":"Monty Roberts-এর জীবন আর্কাইভ","Personal brand site for a technical project manager, senior SDET, podcaster and AI tech instructor, with ventures, projects and hiring links.":"টেকনিক্যাল প্রজেক্ট ম্যানেজার, সিনিয়র SDET, পডকাস্টার ও AI টেক ইনস্ট্রাক্টরের পার্সোনাল ব্র্যান্ড সাইট — ভেঞ্চার, প্রজেক্ট আর হায়ারিং লিংকসহ।","Personal brand site for an advocate, researcher and writer working for gender justice and youth in Bangladesh.":"বাংলাদেশে জেন্ডার ন্যায়বিচার ও তরুণদের নিয়ে কাজ করা একজন আইনজীবী, গবেষক ও লেখকের পার্সোনাল ব্র্যান্ড সাইট।","Leadership profile for the MD & CEO of Guide Doctors Chamber, a healthcare and B2B leader with 21 years of experience.":"Guide Doctors Chamber-এর MD ও CEO-র লিডারশিপ প্রোফাইল — ২১ বছরের অভিজ্ঞ স্বাস্থ্যসেবা ও B2B লিডার।","Portfolio for a freelance web developer and SQA engineer in Dhaka, covering web apps, test automation, design and video, with a playful visitor XP game.":"ঢাকার একজন ফ্রিল্যান্স ওয়েব ডেভেলপার ও SQA ইঞ্জিনিয়ারের পোর্টফোলিও — ওয়েব অ্যাপ, টেস্ট অটোমেশন, ডিজাইন ও ভিডিও, সাথে ভিজিটরদের জন্য মজার XP গেম।","Executive profile for a technology founder, enterprise architect and AI platform designer.":"একজন টেক ফাউন্ডার, এন্টারপ্রাইজ আর্কিটেক্ট ও AI প্ল্যাটফর্ম ডিজাইনারের এক্সিকিউটিভ প্রোফাইল।","Company website for a custom software, integrations and automation firm, with an interactive 3D story and project requests.":"কাস্টম সফটওয়্যার, ইন্টিগ্রেশন ও অটোমেশন কোম্পানির ওয়েবসাইট — ইন্টারঅ্যাকটিভ 3D গল্প আর প্রজেক্ট রিকোয়েস্টসহ।","Product store for a pet deshedding tool, with order tracking, a help centre and multi-currency checkout.":"পোষা প্রাণীর লোম পরিষ্কারের টুলের প্রোডাক্ট স্টোর — অর্ডার ট্র্যাকিং, হেল্প সেন্টার ও মাল্টি-কারেন্সি চেকআউটসহ।","Online shop for an artist's original watercolour prints, with catalogue, cart and checkout.":"একজন শিল্পীর অরিজিনাল জলরং প্রিন্টের অনলাইন শপ — ক্যাটালগ, কার্ট ও চেকআউটসহ।","Podcast website with an episode library, guest applications, sponsors and Bangla + English content.":"পডকাস্ট ওয়েবসাইট — এপিসোড লাইব্রেরি, গেস্ট আবেদন, স্পনসর আর বাংলা + ইংরেজি কনটেন্টসহ।","Technical publication about dashboards, control towers and operational decision systems.":"ড্যাশবোর্ড, কন্ট্রোল টাওয়ার ও অপারেশনাল সিদ্ধান্ত-ব্যবস্থা নিয়ে টেকনিক্যাল প্রকাশনা।","Publication about commerce architecture, supply chains, fulfilment, observability and operational AI.":"কমার্স আর্কিটেকচার, সাপ্লাই চেইন, ফুলফিলমেন্ট, অবজারভেবিলিটি ও অপারেশনাল AI নিয়ে প্রকাশনা।","Family-curated biography of a St. Louis watercolour artist and entrepreneur, with her art, poems and timeline.":"সেন্ট লুইসের এক জলরং শিল্পী ও উদ্যোক্তার জীবনী, পরিবারের হাতে সাজানো — তাঁর ছবি, কবিতা আর জীবনের টাইমলাইনসহ।","Digital life archive of a marketing executive and motorsports pioneer: biography, NASCAR history, family and timeline.":"একজন মার্কেটিং এক্সিকিউটিভ ও মোটরস্পোর্টস পথিকৃতের ডিজিটাল জীবন আর্কাইভ: জীবনী, NASCAR ইতিহাস, পরিবার ও টাইমলাইন।","Memorial and business-history archive of a telecom entrepreneur and early broadband pioneer.":"একজন টেলিকম উদ্যোক্তা ও ব্রডব্যান্ডের প্রথম দিকের পথিকৃতের স্মৃতি ও ব্যবসার ইতিহাসের আর্কাইভ।","Life story of a U.S. Air Force veteran, geospatial professional and award-winning photographer, with his photography.":"মার্কিন বিমানবাহিনীর একজন সাবেক সদস্য, জিওস্পেশিয়াল পেশাজীবী ও পুরস্কারজয়ী ফটোগ্রাফারের জীবনের গল্প, তাঁর তোলা ছবিসহ।",
   // premium AI section + our work
   "Premium AI + real engineers":"প্রিমিয়াম AI + আসল ইঞ্জিনিয়ার","Built with the best AI.":"সেরা AI দিয়ে তৈরি।","Checked by real engineers.":"আসল ইঞ্জিনিয়াররা যাচাই করেন।","We build with today's top premium AI models from Anthropic, OpenAI and Google, the same tools leading tech teams use. That's how we deliver in days, not months, at a fair price. Every page, line of code and message is reviewed by our team, and you own 100% of it.":"আমরা Anthropic, OpenAI ও Google-এর সেরা প্রিমিয়াম AI মডেল দিয়ে কাজ করি, যা বিশ্বের শীর্ষ টেক টিমগুলো ব্যবহার করে। তাই মাস নয়, কয়েক দিনে ডেলিভারি দিই, ন্যায্য দামে। প্রতিটি পেজ, কোড আর মেসেজ আমাদের টিম যাচাই করে, আর মালিকানা ১০০% আপনার।","+ the right model for each job":"+ প্রতিটি কাজে সঠিক মডেল","Design & copy":"ডিজাইন ও লেখা","Brand ideas, page layouts and sales copy in Bangla and English, drafted by AI and polished by people.":"ব্র্যান্ড আইডিয়া, পেজ ডিজাইন আর বিক্রির লেখা বাংলা ও ইংরেজিতে, AI খসড়া করে, মানুষ নিখুঁত করে।","Code & apps":"কোড ও অ্যাপ","Websites, stores, apps and dashboards built faster with AI coding tools, on clean code you own.":"ওয়েবসাইট, স্টোর, অ্যাপ ও ড্যাশবোর্ড AI কোডিং টুলে দ্রুত তৈরি, পরিষ্কার কোড যার মালিক আপনি।","AI agents for you":"আপনার জন্য AI এজেন্ট","Sales and support agents that reply 24/7 on Messenger and WhatsApp, in natural Bangla and English.":"সেলস ও সাপোর্ট এজেন্ট যা Messenger ও WhatsApp-এ ২৪/৭ স্বাভাবিক বাংলা ও ইংরেজিতে উত্তর দেয়।","AI + human QA":"AI + মানুষের QA","AI tests every page and flow, then a senior QA engineer checks it before anything goes live.":"AI প্রতিটি পেজ ও ফ্লো টেস্ট করে, তারপর লাইভের আগে একজন সিনিয়র QA ইঞ্জিনিয়ার যাচাই করেন।","Premium AI drafts it fast":"প্রিমিয়াম AI দ্রুত খসড়া করে","Our engineers review and refine":"আমাদের ইঞ্জিনিয়াররা যাচাই ও উন্নত করেন","You approve. It goes live.":"আপনি অনুমোদন দেন। লাইভ হয়ে যায়।","Our work":"আমাদের কাজ","Sites we built.":"আমাদের বানানো সাইট।","Demos you can try.":"ডেমো ব্যবহার করে দেখুন।","Live websites Shuru built for founders, executives, publishers, families and online stores, plus working demos for hospitals, doctors, pharmacies, restaurants and shops. Click any of them.":"Shuru-এর বানানো লাইভ ওয়েবসাইট: ফাউন্ডার, এক্সিকিউটিভ, প্রকাশনা, পরিবার ও অনলাইন স্টোরের জন্য। সাথে হাসপাতাল, ডাক্তার, ফার্মেসি, রেস্টুরেন্ট ও শপের চালু ডেমো। যেকোনোটিতে ক্লিক করুন।","✓ Built by Shuru":"✓ Shuru-এর তৈরি","👁 Preview":"👁 প্রিভিউ","🖥 Desktop":"🖥 ডেস্কটপ","📱 Mobile":"📱 মোবাইল","Open site ↗":"সাইট খুলুন ↗","Sites we built →":"আমাদের বানানো সাইট →","AI":"AI",
   // nav & hero
@@ -1627,6 +1664,8 @@ function L(s){ return lang === "bn" && BN[s] ? BN[s] : s; }
 function trText(en){
   if(lang !== "bn") return en;
   if(BN[en]) return BN[en];
+  const px = en.match(/^([^\p{L}\p{N}"(]+)\s(.+)$/u); if(px){ const r = trText(px[2]); if(r !== px[2]) return px[1] + " " + r; }
+  const du = en.match(/^(\d+)(?:–(\d+))? (days?|weeks?)$/); if(du) return bnNum(du[1] + (du[2] ? "–" + du[2] : "")) + (du[3][0] === "d" ? " দিন" : " সপ্তাহ");
   if(en.includes(" · ")){ const parts = en.split(" · "); if(parts.some(p => BN[p])) return parts.map(p => BN[p] || p).join(" · "); }
   return en;
 }
@@ -2876,6 +2915,11 @@ if(document.readyState === "complete") initScene(); else addEventListener("load"
   addEventListener("resize", () => all().forEach(r => upd(r, hintOf(r))));
   new MutationObserver(() => all().forEach(r => upd(r, hintOf(r)))).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
 })();
+
+/* ===== WhatsApp hook bubble ===== */
+(function(){ var t = document.getElementById("waTip"); if(!t || sessionStorage.getItem("waTipX")) return;
+  setTimeout(function(){ t.classList.add("on"); }, 7000);
+  t.querySelector("button").addEventListener("click", function(){ t.classList.remove("on"); sessionStorage.setItem("waTipX", "1"); }); })();
 </script>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Website preview">
   <div class="pv-win">

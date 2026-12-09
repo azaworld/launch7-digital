@@ -152,6 +152,8 @@ ${body}
   <div><span>© <span id="yr"></span> Shuru. All rights reserved.</span><div class="socials">${D.socialLinks()}</div></div>
   <nav><a href="${base}index.html">Home</a><a href="${base}services/index.html">All services</a><a href="${base}solutions/index.html">All solutions</a><a href="${base}privacy.html">Privacy</a><a href="${base}terms.html">Terms</a><a href="${base}refund.html">Refund policy</a></nav>
 </div></footer>
+<div class="wa-tip" id="waTip" role="status"><a href="https://wa.me/${D.WHATSAPP}" target="_blank" rel="noopener">👋 <span>Questions? Ask us on WhatsApp</span></a><button type="button" aria-label="Close">✕</button></div>
+<a class="wa" href="https://wa.me/${D.WHATSAPP}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.200 1.2-4-.3-.4c-1.1-1.700-1.7-3.600-1.7-5.600C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.400c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.200 1.100-1.200 2.800s1.200 3.200 1.400 3.500c.2.2 2.400 3.600 5.700 5 .8.3 1.400.5 1.900.7.8.3 1.500.2 2.100.1.6-.1 1.900-.8 2.200-1.500.3-.7.3-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg></a>
 <div class="m-cta"><a class="btn btn-glass" href="https://wa.me/${D.WHATSAPP}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn btn-mint" href="${base}index.html#top">✨ Ask the advisor</a></div>
 <div class="toast" id="toast"><span></span><a href="${base}index.html?cart=1">View cart</a></div>
 <script src="${base}assets/i18n.js"></script>
@@ -196,7 +198,7 @@ D.PRODUCTS.forEach(p => {
     <p class="lead">${esc(p.d)}</p>
     <div class="meta"><span class="badge">⏱️ ${esc(p.time)}</span>${p.hot ? `<span class="badge hot">Popular</span>` : ""}<span class="badge">${PER_LONG[p.t]}</span></div>
     ${D.IMPACT[p.id] ? `<div class="impact-line">📈 ${bi(D.IMPACT[p.id])}</div>` : ""}
-    <div class="ctas"><a class="btn btn-mint" href="#levels">See levels & prices ↓</a><a class="btn btn-glass" href="${waLink(`Hi Shuru! I'm interested in: ${p.n}. Can you help?`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+    <div class="hooks l"><span><i class="live-dot"></i>No hidden fees</span><span><i class="live-dot sun"></i>Free audit in 24 hours</span><span><i class="live-dot"></i>Pay just 50% to start</span></div><div class="ctas"><a class="btn btn-mint" href="#levels">See levels & prices ↓</a><a class="btn btn-glass" href="${waLink(`Hi Shuru! I'm interested in: ${p.n}. Can you help?`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
   </div>
   ${cube(p.ic)}
 </section>
@@ -223,7 +225,7 @@ CATS.forEach(c => {
   const body = `${crumbs(base, [["All services", `${base}services/index.html`], [esc(c)]])}
 <section class="p-hero"><div><span class="eyebrow">Services</span><h1>${esc(c)}</h1><p class="lead">${bi(info.p)}</p>
   <div class="impact-line">📈 ${bi(info.i)}</div>
-  <div class="ctas"><a class="btn btn-mint" href="#list">Services in this category</a></div></div>${cube(info.ic)}</section>
+  <div class="hooks l"><span><i class="live-dot"></i>No hidden fees</span><span><i class="live-dot sun"></i>Free audit in 24 hours</span><span><i class="live-dot"></i>Pay just 50% to start</span></div><div class="ctas"><a class="btn btn-mint" href="#list">Services in this category</a></div></div>${cube(info.ic)}</section>
 <section class="sec" id="list"><span class="eyebrow">Services in this category</span><h2>${esc(c)}</h2><div class="cards">${list.map(p => serviceCard(p, base)).join("")}</div></section>`;
   out(`category/${slug(c)}.html`, page({base, title:c, titleBn:D.BN[c], desc:`${info.p[0]} ${list.length} services, clear prices, done for you.`, body}));
 });
@@ -253,7 +255,7 @@ D.SOLUTIONS.forEach(s => {
   <p class="quote">“${bi(s.p)}”</p>
   ${emp ? `<p class="empathy">${bi(emp)}</p>` : ""}
   <div class="impact-line">📈 ${bi(s.i)}</div>
-  <div class="ctas"><button class="btn btn-mint" data-addplan="${planJSON}">Add the whole plan to cart →</button>${demo ? `<a class="btn btn-glass" href="${base}${demo.live}" target="_blank" rel="noopener">See a live demo ↗</a>` : ""}</div>
+  <div class="hooks l"><span><i class="live-dot"></i>No hidden fees</span><span><i class="live-dot sun"></i>Free audit in 24 hours</span><span><i class="live-dot"></i>Pay just 50% to start</span></div><div class="ctas"><button class="btn btn-mint" data-addplan="${planJSON}">Add the whole plan to cart →</button>${demo ? `<a class="btn btn-glass" href="${base}${demo.live}" target="_blank" rel="noopener">See a live demo ↗</a>` : ""}</div>
 </div>${cube(s.ic)}</section>
 <section class="sec"><span class="eyebrow">What the Shuru team does</span><h2>What we build</h2>
   <div class="plan-list">${s.items.map(([id, ti]) => { const p = prod(id); return `<a class="plan-row glass tilt reveal" href="${base}services/${id}.html"><div class="ic">${p.ic}</div><div><b>${esc(p.n)}</b> <span class="badge">${p.tiers[ti][0]}</span><small>${esc(p.tiers[ti][2])}</small></div><div class="pr">${priceEl(p.tiers[ti][1], PER[p.t])}</div></a>`; }).join("")}</div>

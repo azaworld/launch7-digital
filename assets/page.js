@@ -8,7 +8,7 @@
   var DIG = "০১২৩৪৫৬৭৮৯";
   var bnNum = function(s){ return String(s).replace(/[0-9]/g, function(d){ return DIG[d]; }); };
   function money(bdt){ var s = cur === "BDT" ? "৳" + Math.round(bdt).toLocaleString("en-IN") : "$" + Math.round(bdt / USD_RATE).toLocaleString("en-US"); return lang === "bn" ? bnNum(s) : s; }
-  function tr(t){ if(lang !== "bn") return t; if(BN[t]) return BN[t]; if(t.indexOf(" · ") > -1){ var p = t.split(" · "); if(p.some(function(x){ return BN[x]; })) return p.map(function(x){ return BN[x] || x; }).join(" · "); } return t; }
+  function tr(t){ if(lang !== "bn") return t; if(BN[t]) return BN[t]; var px = t.match(/^([^\p{L}\p{N}"(]+)\s(.+)$/u); if(px){ var r = tr(px[2]); if(r !== px[2]) return px[1] + " " + r; } var du = t.match(/^(\d+)(?:–(\d+))? (days?|weeks?)$/); if(du) return (du[1] + (du[2] ? "–" + du[2] : "")).replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯"[d]; }) + (du[3][0] === "d" ? " দিন" : " সপ্তাহ"); if(t.indexOf(" · ") > -1){ var p = t.split(" · "); if(p.some(function(x){ return BN[x]; })) return p.map(function(x){ return BN[x] || x; }).join(" · "); } return t; }
   function translate(){
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:function(n){ return n.parentElement && !n.parentElement.closest("script,style,[data-bn],[data-bdt]") ? 1 : 2; }}), n;
     while((n = w.nextNode())){ if(n.__en === undefined){ if(!n.nodeValue.trim()) continue; n.__en = n.nodeValue; } var t = n.__en.trim(); n.nodeValue = n.__en.replace(t, tr(t)); }
@@ -59,3 +59,8 @@
   translate(); prices(); count();
   var y = $("#yr"); if(y) y.textContent = new Date().getFullYear();
 })();
+
+/* ===== WhatsApp hook bubble ===== */
+(function(){ var t = document.getElementById("waTip"); if(!t || sessionStorage.getItem("waTipX")) return;
+  setTimeout(function(){ t.classList.add("on"); }, 7000);
+  t.querySelector("button").addEventListener("click", function(){ t.classList.remove("on"); sessionStorage.setItem("waTipX", "1"); }); })();
